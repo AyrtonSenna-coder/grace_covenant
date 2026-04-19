@@ -1,0 +1,2168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">                                                                                                          
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grace Covenant — Digital Church Platform</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400;1,600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ===================== TOKENS ===================== */
+:root{
+  --midnight:#080F18;--navy:#0E1E30;--navy2:#162740;--navy3:#1E3250;
+  --gold:#C9A84C;--gold2:#E8C97D;--gold3:#F5E9CA;--gold4:rgba(201,168,76,.12);
+  --ivory:#FAF7F2;--cream:#F0E9DF;--white:#FFFFFF;
+  --text:#12192B;--muted:#6B7A90;--muted2:rgba(255,255,255,.45);
+  --red:#E53E3E;--green:#38A169;--blue:#3182CE;
+  --r4:4px;--r8:8px;--r12:12px;--r16:16px;--r20:20px;--r24:24px;--rfull:9999px;
+  --sh:0 4px 24px rgba(8,15,24,.18);--sh2:0 12px 48px rgba(8,15,24,.28);--sh3:0 24px 80px rgba(8,15,24,.36);
+  --nav-h:68px;--sidebar-w:240px;
+  --t:.25s;--te:cubic-bezier(.4,0,.2,1);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:16px}
+body{font-family:'DM Sans',sans-serif;background:var(--ivory);color:var(--text);overflow-x:hidden;min-height:100vh}
+body.dark-bg{background:var(--midnight)}
+::-webkit-scrollbar{width:5px;height:5px}
+::-webkit-scrollbar-track{background:var(--midnight)}
+::-webkit-scrollbar-thumb{background:var(--gold);border-radius:3px}
+img{display:block;max-width:100%}
+a{text-decoration:none;color:inherit}
+button{cursor:pointer;font-family:inherit;border:none;background:none}
+input,select,textarea{font-family:inherit;outline:none}
+
+/* ===================== TYPOGRAPHY ===================== */
+.display{font-family:'Cinzel',serif;letter-spacing:.5px}
+.serif{font-family:'Cormorant Garamond',serif}
+h1,h2,h3{font-family:'Cinzel',serif}
+
+/* ===================== LAYOUT ===================== */
+.page{display:none;min-height:calc(100vh - var(--nav-h));animation:page-in .35s var(--te) both}
+.page.active{display:block}
+.page.dashboard-page{display:none}
+.page.dashboard-page.active{display:flex}
+@keyframes page-in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+
+.container{max-width:1240px;margin:0 auto;padding:0 40px}
+@media(max-width:768px){.container{padding:0 20px}}
+
+.section{padding:88px 0}
+.section-sm{padding:64px 0}
+@media(max-width:768px){.section{padding:60px 0}.section-sm{padding:44px 0}}
+
+/* ===================== UTILITY ===================== */
+.flex{display:flex}.iflex{display:inline-flex}.grid{display:grid}
+.ai-c{align-items:center}.ai-s{align-items:flex-start}.ai-e{align-items:flex-end}
+.jc-c{justify-content:center}.jc-sb{justify-content:space-between}.jc-e{justify-content:flex-end}
+.col{flex-direction:column}.wrap{flex-wrap:wrap}.gap4{gap:4px}.gap8{gap:8px}.gap12{gap:12px}.gap16{gap:16px}.gap20{gap:20px}.gap24{gap:24px}.gap32{gap:32px}
+.mt4{margin-top:4px}.mt8{margin-top:8px}.mt12{margin-top:12px}.mt16{margin-top:16px}.mt20{margin-top:20px}.mt24{margin-top:24px}.mt32{margin-top:32px}.mt40{margin-top:40px}.mt48{margin-top:48px}
+.mb8{margin-bottom:8px}.mb12{margin-bottom:12px}.mb16{margin-bottom:16px}.mb20{margin-bottom:20px}.mb24{margin-bottom:24px}
+.w100{width:100%}
+.text-center{text-align:center}.text-gold{color:var(--gold)}.text-muted{color:var(--muted)}.text-white{color:var(--white)}
+.label{font-size:.7rem;letter-spacing:2.5px;text-transform:uppercase;font-weight:600;color:var(--gold);display:flex;align-items:center;gap:10px}
+.label::before{content:'';width:28px;height:1px;background:var(--gold)}
+.section-heading{font-size:clamp(1.8rem,3vw,2.6rem);font-weight:600;line-height:1.15;color:var(--midnight)}
+.section-heading.light{color:var(--white)}
+.section-sub{color:var(--muted);font-size:.95rem;line-height:1.7;max-width:500px;margin-top:12px}
+.section-sub.light{color:rgba(255,255,255,.5)}
+
+/* ===================== BUTTONS ===================== */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 24px;border-radius:var(--r8);font-size:.88rem;font-weight:600;letter-spacing:.3px;transition:all var(--t) var(--te);position:relative;overflow:hidden;border:none;cursor:pointer;font-family:'DM Sans',sans-serif}
+.btn::after{content:'';position:absolute;inset:0;background:rgba(255,255,255,.08);opacity:0;transition:opacity var(--t)}
+.btn:hover::after{opacity:1}
+.btn:active{transform:scale(.97)}
+/* ripple */
+.btn .ripple{position:absolute;border-radius:50%;background:rgba(255,255,255,.25);transform:scale(0);animation:ripple-anim .6s linear;pointer-events:none}
+@keyframes ripple-anim{to{transform:scale(4);opacity:0}}
+
+.btn-gold{background:var(--gold);color:var(--midnight)}
+.btn-gold:hover{background:var(--gold2);box-shadow:0 6px 24px rgba(201,168,76,.4);transform:translateY(-2px)}
+.btn-dark{background:var(--navy);color:var(--white)}
+.btn-dark:hover{background:var(--navy2);transform:translateY(-2px)}
+.btn-outline{background:transparent;border:1.5px solid rgba(255,255,255,.2);color:var(--white)}
+.btn-outline:hover{border-color:var(--gold);color:var(--gold)}
+.btn-outline-dark{background:transparent;border:1.5px solid rgba(8,15,24,.2);color:var(--midnight)}
+.btn-outline-dark:hover{border-color:var(--navy);background:var(--navy);color:var(--white)}
+.btn-ghost{background:var(--gold4);color:var(--gold2);border:1px solid rgba(201,168,76,.2)}
+.btn-ghost:hover{background:rgba(201,168,76,.2)}
+.btn-sm{padding:8px 16px;font-size:.8rem}
+.btn-lg{padding:16px 32px;font-size:1rem}
+.btn-icon{width:40px;height:40px;padding:0;border-radius:var(--r8)}
+.btn-icon-round{width:40px;height:40px;padding:0;border-radius:50%}
+
+/* ===================== CARDS ===================== */
+.card{background:var(--white);border-radius:var(--r16);overflow:hidden;box-shadow:0 2px 16px rgba(8,15,24,.07);transition:all .3s var(--te)}
+.card:hover{box-shadow:var(--sh2);transform:translateY(-4px)}
+.card-dark{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);border-radius:var(--r16);transition:all .3s var(--te)}
+.card-dark:hover{background:rgba(255,255,255,.07);border-color:rgba(201,168,76,.2)}
+.card-glass{background:rgba(255,255,255,.06);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.1);border-radius:var(--r16)}
+
+/* ===================== FORM ELEMENTS ===================== */
+.input{width:100%;padding:12px 16px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:var(--r8);color:var(--white);font-size:.9rem;transition:border-color var(--t)}
+.input:focus{border-color:rgba(201,168,76,.5)}
+.input::placeholder{color:rgba(255,255,255,.25)}
+.input-light{background:var(--cream);border:1.5px solid rgba(8,15,24,.12);color:var(--text)}
+.input-light:focus{border-color:var(--navy);background:var(--white)}
+.input-light::placeholder{color:var(--muted)}
+.form-label{font-size:.78rem;color:rgba(255,255,255,.5);margin-bottom:6px;display:block;font-weight:500}
+.form-label-light{font-size:.78rem;color:var(--muted);margin-bottom:6px;display:block;font-weight:600;letter-spacing:.3px}
+.form-group{margin-bottom:16px}
+
+/* ===================== BADGES ===================== */
+.badge{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:var(--rfull);font-size:.7rem;font-weight:600;letter-spacing:.5px}
+.badge-gold{background:var(--gold4);color:var(--gold2);border:1px solid rgba(201,168,76,.25)}
+.badge-red{background:rgba(229,62,62,.1);color:#FC8181;border:1px solid rgba(229,62,62,.2)}
+.badge-green{background:rgba(56,161,105,.1);color:#68D391;border:1px solid rgba(56,161,105,.2)}
+.badge-blue{background:rgba(49,130,206,.1);color:#76C1FF;border:1px solid rgba(49,130,206,.2)}
+.badge-live{background:rgba(229,62,62,.15);color:#FC8181;border:1px solid rgba(229,62,62,.3);animation:badge-pulse 2s ease infinite}
+@keyframes badge-pulse{0%,100%{opacity:1}50%{opacity:.6}}
+
+/* ===================== AVATAR ===================== */
+.avatar{border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Cinzel',serif;font-weight:600;flex-shrink:0}
+.avatar-sm{width:32px;height:32px;font-size:.75rem}
+.avatar-md{width:44px;height:44px;font-size:1rem}
+.avatar-lg{width:64px;height:64px;font-size:1.4rem}
+.avatar-xl{width:80px;height:80px;font-size:1.8rem}
+
+/* ===================== SKELETON LOADER ===================== */
+.skeleton{background:linear-gradient(90deg,rgba(255,255,255,.06) 25%,rgba(255,255,255,.12) 50%,rgba(255,255,255,.06) 75%);background-size:200% 100%;animation:skeleton-wave 1.5s ease infinite;border-radius:var(--r8)}
+.skeleton-light{background:linear-gradient(90deg,var(--cream) 25%,rgba(255,255,255,.8) 50%,var(--cream) 75%);background-size:200% 100%;animation:skeleton-wave 1.5s ease infinite;border-radius:var(--r8)}
+@keyframes skeleton-wave{0%{background-position:200% 0}100%{background-position:-200% 0}}
+
+/* ===================== PROGRESS BAR ===================== */
+.progress-track{height:8px;background:rgba(255,255,255,.08);border-radius:var(--rfull);overflow:hidden}
+.progress-track-light{height:8px;background:var(--cream);border-radius:var(--rfull);overflow:hidden}
+.progress-fill{height:100%;background:linear-gradient(to right,var(--gold),var(--gold2));border-radius:var(--rfull);transition:width 1.5s cubic-bezier(.4,0,.2,1)}
+
+/* ===================== DIVIDER ===================== */
+.divider{height:1px;background:rgba(255,255,255,.07)}
+.divider-light{height:1px;background:rgba(8,15,24,.08)}
+
+/* ===================== TOAST ===================== */
+#toastContainer{position:fixed;bottom:88px;right:24px;display:flex;flex-direction:column;gap:10px;z-index:9999;pointer-events:none}
+@media(min-width:769px){#toastContainer{bottom:24px}}
+.toast{background:var(--navy2);border:1px solid rgba(201,168,76,.25);color:var(--white);padding:14px 20px;border-radius:var(--r12);font-size:.85rem;box-shadow:var(--sh2);transform:translateX(120px);opacity:0;transition:all .4s cubic-bezier(.34,1.56,.64,1);pointer-events:all;display:flex;align-items:center;gap:10px;max-width:300px}
+.toast.show{transform:translateX(0);opacity:1}
+.toast-icon{font-size:1.1rem;flex-shrink:0}
+
+/* ===================== MODAL ===================== */
+.modal-overlay{position:fixed;inset:0;background:rgba(8,15,24,.88);backdrop-filter:blur(10px);z-index:3000;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .3s}
+.modal-overlay.open{opacity:1;pointer-events:all}
+.modal-box{background:var(--navy);border:1px solid rgba(255,255,255,.09);border-radius:var(--r24);padding:40px;width:90%;max-width:520px;transform:translateY(28px) scale(.96);transition:all .35s cubic-bezier(.34,1.56,.64,1);position:relative;max-height:90vh;overflow-y:auto}
+.modal-overlay.open .modal-box{transform:translateY(0) scale(1)}
+.modal-close{position:absolute;top:14px;right:14px;width:34px;height:34px;border-radius:var(--r8);background:rgba(255,255,255,.07);color:rgba(255,255,255,.5);font-size:1rem;transition:all var(--t)}
+.modal-close:hover{background:rgba(255,255,255,.14);color:var(--white)}
+.modal-title{font-family:'Cinzel',serif;font-size:1.5rem;color:var(--white);margin-bottom:6px}
+.modal-sub{color:var(--muted2);font-size:.85rem;margin-bottom:24px}
+
+/* ===================== TAG ===================== */
+.tag{display:inline-flex;align-items:center;padding:4px 12px;border-radius:var(--rfull);font-size:.72rem;font-weight:600;letter-spacing:.5px}
+.tag-youth{background:rgba(99,179,237,.12);color:#63B3ED;border:1px solid rgba(99,179,237,.2)}
+.tag-worship{background:rgba(154,205,50,.12);color:#9ACD32;border:1px solid rgba(154,205,50,.2)}
+.tag-outreach{background:rgba(237,137,54,.12);color:#ED8936;border:1px solid rgba(237,137,54,.2)}
+.tag-study{background:var(--gold4);color:var(--gold2);border:1px solid rgba(201,168,76,.2)}
+.tag-special{background:rgba(237,100,166,.12);color:#ED64A6;border:1px solid rgba(237,100,166,.2)}
+.tag-family{background:rgba(159,122,234,.12);color:#B794F4;border:1px solid rgba(159,122,234,.2)}
+
+/* ===================== NOTIFICATION DOT ===================== */
+.notif-dot{width:8px;height:8px;background:var(--red);border-radius:50%;position:absolute;top:-2px;right:-2px;border:2px solid var(--navy)}
+
+/* ===================== HOVER LIFT ===================== */
+.hover-lift{transition:transform .3s var(--te),box-shadow .3s var(--te)}
+.hover-lift:hover{transform:translateY(-5px);box-shadow:var(--sh2)}
+
+/* ===================================================
+   STICKY HEADER
+=================================================== */
+#mainHeader{position:fixed;top:0;left:0;right:0;height:var(--nav-h);z-index:1000;display:flex;align-items:center;background:rgba(8,15,24,.92);backdrop-filter:blur(24px);border-bottom:1px solid rgba(255,255,255,.06);transition:background var(--t),box-shadow var(--t)}
+#mainHeader.scrolled{background:rgba(8,15,24,.98);box-shadow:0 4px 32px rgba(0,0,0,.4)}
+.header-inner{display:flex;align-items:center;gap:24px;width:100%;max-width:1440px;margin:0 auto;padding:0 40px}
+.header-logo{display:flex;align-items:center;gap:10px;flex-shrink:0;text-decoration:none}
+.header-logo-cross svg{width:32px;height:32px}
+.header-logo-text{font-family:'Cinzel',serif;font-size:1.05rem;font-weight:600;color:var(--white);line-height:1}
+.header-logo-text small{display:block;font-family:'DM Sans',sans-serif;font-size:.65rem;color:var(--gold);letter-spacing:2px;font-weight:400;margin-top:2px}
+.header-nav{display:flex;align-items:center;gap:4px;margin-left:auto}
+.nav-item{padding:8px 14px;border-radius:var(--r8);font-size:.82rem;font-weight:500;color:rgba(255,255,255,.65);transition:all var(--t);cursor:pointer;position:relative;white-space:nowrap}
+.nav-item:hover{color:var(--white);background:rgba(255,255,255,.06)}
+.nav-item.active{color:var(--gold);background:var(--gold4)}
+.nav-item.active::after{content:'';position:absolute;bottom:-1px;left:50%;transform:translateX(-50%);width:20px;height:2px;background:var(--gold);border-radius:1px}
+.header-actions{display:flex;align-items:center;gap:8px;margin-left:16px}
+.header-search-wrap{position:relative}
+.header-search-input{width:0;padding:8px 0;background:transparent;border:none;color:var(--white);font-size:.85rem;transition:all .3s var(--te);overflow:hidden}
+.header-search-wrap.open .header-search-input{width:180px;padding:8px 12px;background:rgba(255,255,255,.07);border-radius:var(--r8)}
+.search-btn-wrap{position:relative}
+.hamburger{display:none;flex-direction:column;gap:4px;padding:6px;border-radius:var(--r8)}
+.hamburger span{display:block;width:20px;height:2px;background:var(--white);border-radius:1px;transition:all .3s}
+@media(max-width:1024px){.header-nav{display:none}.hamburger{display:flex}}
+@media(max-width:480px){.header-inner{padding:0 20px}.header-logo-text small{display:none}}
+
+/* Mobile Nav Drawer */
+#mobileNav{position:fixed;top:var(--nav-h);left:0;right:0;bottom:0;background:var(--midnight);z-index:999;transform:translateX(-100%);transition:transform .35s var(--te);padding:20px;display:flex;flex-direction:column;gap:4px}
+#mobileNav.open{transform:translateX(0)}
+.mobile-nav-item{padding:14px 16px;border-radius:var(--r12);font-size:1rem;font-weight:500;color:rgba(255,255,255,.7);display:flex;align-items:center;gap:12px;cursor:pointer;transition:all var(--t)}
+.mobile-nav-item:hover,.mobile-nav-item.active{background:var(--gold4);color:var(--gold2)}
+.mobile-nav-icon{font-size:1.1rem;width:24px;text-align:center}
+
+/* ===================== BOTTOM MOBILE NAV ===================== */
+#bottomNav{display:none;position:fixed;bottom:0;left:0;right:0;height:64px;background:rgba(8,15,24,.96);backdrop-filter:blur(20px);border-top:1px solid rgba(255,255,255,.07);z-index:998;padding:0 8px}
+@media(max-width:768px){#bottomNav{display:flex;align-items:center;justify-content:space-around}}
+.bottom-nav-item{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 0;cursor:pointer;transition:all var(--t);border-radius:var(--r8)}
+.bottom-nav-item.active .bnav-icon,.bottom-nav-item:hover .bnav-icon{color:var(--gold)}
+.bottom-nav-item.active .bnav-label,.bottom-nav-item:hover .bnav-label{color:var(--gold)}
+.bnav-icon{font-size:1.2rem;color:rgba(255,255,255,.4);transition:color var(--t)}
+.bnav-label{font-size:.62rem;color:rgba(255,255,255,.4);font-weight:500;letter-spacing:.3px;transition:color var(--t)}
+
+/* ===================== FOOTER ===================== */
+#mainFooter{background:var(--midnight);padding:60px 0 0;display:none}
+.footer-grid{display:grid;grid-template-columns:2.2fr 1fr 1fr 1fr;gap:48px;padding-bottom:48px;border-bottom:1px solid rgba(255,255,255,.06)}
+.footer-brand-tagline{color:rgba(255,255,255,.38);font-size:.82rem;line-height:1.7;margin-top:12px;max-width:240px}
+.footer-col-title{font-size:.78rem;font-weight:700;color:var(--white);letter-spacing:1px;text-transform:uppercase;margin-bottom:14px}
+.footer-links{list-style:none;display:flex;flex-direction:column;gap:8px}
+.footer-links a{color:rgba(255,255,255,.38);font-size:.82rem;transition:color var(--t)}
+.footer-links a:hover{color:var(--gold2)}
+.footer-social{display:flex;gap:8px;margin-top:16px}
+.footer-social-btn{width:36px;height:36px;border-radius:var(--r8);background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;font-size:.85rem;color:rgba(255,255,255,.4);transition:all var(--t);cursor:pointer}
+.footer-social-btn:hover{background:var(--gold4);border-color:rgba(201,168,76,.3);color:var(--gold2)}
+.footer-newsletter-row{display:flex;gap:8px;margin-top:14px}
+.footer-input{flex:1;padding:10px 14px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);border-radius:var(--r8);color:var(--white);font-size:.82rem;font-family:inherit}
+.footer-input:focus{border-color:rgba(201,168,76,.4);outline:none}
+.footer-input::placeholder{color:rgba(255,255,255,.22)}
+.footer-bottom{display:flex;justify-content:space-between;align-items:center;padding:20px 0;color:rgba(255,255,255,.22);font-size:.75rem}
+.mini-map{height:120px;background:var(--navy2);border-radius:var(--r12);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;border:1px solid rgba(255,255,255,.06);margin-top:12px}
+.mini-map::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent,transparent 18px,rgba(255,255,255,.015) 18px,rgba(255,255,255,.015) 19px),repeating-linear-gradient(90deg,transparent,transparent 18px,rgba(255,255,255,.015) 18px,rgba(255,255,255,.015) 19px)}
+.mini-map-pin{font-size:1.6rem;animation:pin-bob 2.5s ease infinite;z-index:1}
+@keyframes pin-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@media(max-width:1024px){.footer-grid{grid-template-columns:1fr 1fr;gap:32px}}
+@media(max-width:640px){.footer-grid{grid-template-columns:1fr}.footer-bottom{flex-direction:column;gap:6px;text-align:center}}
+
+/* ===================================================
+   PAGE: HOME
+=================================================== */
+#page-home{background:var(--midnight)}
+
+/* HERO */
+.hero{min-height:100vh;position:relative;display:flex;align-items:center;overflow:hidden}
+.hero-video-bg{position:absolute;inset:0;z-index:0}
+.hero-video-bg-inner{width:100%;height:100%;background:linear-gradient(135deg,#040810 0%,#0D1B2A 40%,#162740 100%);position:relative;overflow:hidden}
+.hero-geo{position:absolute;inset:0;overflow:hidden}
+.hero-geo-ring{position:absolute;border-radius:50%;border:1px solid rgba(201,168,76,.06);animation:ring-spin linear infinite}
+.hero-geo-ring:nth-child(1){width:600px;height:600px;top:-200px;right:-100px;animation-duration:60s}
+.hero-geo-ring:nth-child(2){width:900px;height:900px;top:-350px;right:-300px;animation-duration:90s;animation-direction:reverse}
+.hero-geo-ring:nth-child(3){width:400px;height:400px;bottom:-150px;left:-100px;animation-duration:45s;border-color:rgba(201,168,76,.04)}
+@keyframes ring-spin{to{transform:rotate(360deg)}}
+.hero-mesh{position:absolute;inset:0;background:radial-gradient(ellipse 70% 55% at 65% 35%,rgba(201,168,76,.1) 0%,transparent 60%),radial-gradient(ellipse 50% 70% at 5% 80%,rgba(27,45,69,.9) 0%,transparent 50%)}
+.hero-particles{position:absolute;inset:0}
+.pt{position:absolute;border-radius:50%;background:var(--gold);opacity:0;animation:pt-float linear infinite}
+@keyframes pt-float{0%{opacity:0;transform:translateY(100vh)}10%{opacity:.5}90%{opacity:.1}100%{opacity:0;transform:translateY(-50px)}}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(8,15,24,1) 0%,rgba(8,15,24,.3) 50%,rgba(8,15,24,.1) 100%);z-index:1}
+.hero-content{position:relative;z-index:2;padding-top:var(--nav-h);width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;text-align:center;padding-bottom:80px}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(201,168,76,.1);border:1px solid rgba(201,168,76,.25);color:var(--gold2);padding:6px 18px;border-radius:var(--rfull);font-size:.72rem;letter-spacing:2.5px;text-transform:uppercase;font-weight:600;animation:fade-up .7s .1s both}
+.hero-eyebrow-dot{width:7px;height:7px;background:var(--gold);border-radius:50%;animation:pulse-dot 2s ease infinite}
+@keyframes pulse-dot{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.7)}}
+.hero-title{font-family:'Cinzel',serif;font-size:clamp(2.6rem,6vw,5.2rem);font-weight:700;color:var(--white);line-height:1.05;margin-top:20px;animation:fade-up .7s .2s both}
+.hero-title span{display:block;font-family:'Cormorant Garamond',serif;font-style:italic;color:var(--gold2);font-size:clamp(3rem,7vw,6rem);font-weight:300}
+.hero-sub{font-size:1.05rem;color:rgba(255,255,255,.55);line-height:1.7;max-width:480px;margin:16px auto 0;animation:fade-up .7s .3s both}
+.hero-ctas{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:36px;animation:fade-up .7s .4s both}
+.hero-live{position:absolute;top:calc(var(--nav-h) + 20px);right:40px;z-index:2;animation:fade-up .7s .5s both}
+.hero-scroll{position:absolute;bottom:24px;left:50%;transform:translateX(-50%);z-index:2;display:flex;flex-direction:column;align-items:center;gap:6px;color:rgba(255,255,255,.3);font-size:.72rem;letter-spacing:2px;text-transform:uppercase;animation:fade-up .7s .6s both}
+.scroll-line{width:1px;height:32px;background:linear-gradient(to bottom,var(--gold),transparent);animation:scroll-anim 1.5s ease infinite}
+@keyframes scroll-anim{0%,100%{opacity:1;transform:scaleY(1)}50%{opacity:.4;transform:scaleY(.6)}}
+@keyframes fade-up{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+
+/* QUICK ACTION CARDS */
+.quick-actions{background:var(--navy);padding:0}
+.qa-grid{display:grid;grid-template-columns:repeat(4,1fr);margin:-1px 0}
+.qa-card{padding:32px 24px;display:flex;flex-direction:column;align-items:flex-start;gap:12px;border-right:1px solid rgba(255,255,255,.05);border-top:1px solid rgba(255,255,255,.05);cursor:pointer;transition:all .3s var(--te);position:relative;overflow:hidden}
+.qa-card::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(201,168,76,.06),transparent);opacity:0;transition:opacity .3s}
+.qa-card:hover::before{opacity:1}
+.qa-card:hover{transform:translateY(-3px)}
+.qa-icon{width:52px;height:52px;border-radius:var(--r12);background:var(--gold4);display:flex;align-items:center;justify-content:center;font-size:1.4rem;border:1px solid rgba(201,168,76,.2);transition:all .3s}
+.qa-card:hover .qa-icon{background:rgba(201,168,76,.2);transform:scale(1.05)}
+.qa-title{font-weight:700;font-size:.95rem;color:var(--white)}
+.qa-sub{font-size:.78rem;color:var(--muted2);line-height:1.4}
+.qa-arrow{margin-top:auto;color:var(--gold);font-size:.85rem;opacity:0;transform:translateX(-6px);transition:all .3s}
+.qa-card:hover .qa-arrow{opacity:1;transform:translateX(0)}
+@media(max-width:768px){.qa-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:400px){.qa-grid{grid-template-columns:1fr}}
+
+/* THIS WEEK */
+.week-section{background:var(--midnight)}
+.week-scroll{display:flex;gap:20px;overflow-x:auto;padding-bottom:8px;scrollbar-width:none;margin-top:36px}
+.week-scroll::-webkit-scrollbar{display:none}
+.week-card{flex-shrink:0;width:280px;background:var(--navy2);border:1px solid rgba(255,255,255,.06);border-radius:var(--r16);overflow:hidden;transition:all .3s;cursor:pointer}
+.week-card:hover{transform:translateY(-4px);box-shadow:var(--sh2);border-color:rgba(201,168,76,.2)}
+.week-card-img{height:160px;position:relative;display:flex;align-items:center;justify-content:center;font-size:3.5rem;background:linear-gradient(135deg,var(--navy) 0%,var(--midnight) 100%)}
+.week-card-body{padding:18px}
+.week-card-tag{margin-bottom:8px}
+.week-card-title{font-weight:700;font-size:.95rem;color:var(--white);margin-bottom:6px;line-height:1.3}
+.week-card-meta{font-size:.78rem;color:var(--muted2);display:flex;align-items:center;gap:8px}
+.week-card-foot{padding:12px 18px;border-top:1px solid rgba(255,255,255,.05);display:flex;justify-content:space-between;align-items:center}
+
+/* FEATURED SERMON */
+.sermon-feature{background:var(--navy)}
+.sf-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:56px;align-items:center}
+.sf-player{border-radius:var(--r20);overflow:hidden;position:relative;background:var(--midnight);aspect-ratio:16/9;display:flex;align-items:center;justify-content:center}
+.sf-player-bg{position:absolute;inset:0;background:linear-gradient(135deg,#0D1B2A,#040810);display:flex;align-items:center;justify-content:center;font-size:8rem;opacity:.12}
+.sf-play{position:absolute;width:72px;height:72px;background:var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.6rem;cursor:pointer;transition:all .3s;z-index:2;box-shadow:0 0 0 0 rgba(201,168,76,.5)}
+.sf-play:hover{transform:scale(1.08);box-shadow:0 0 0 16px rgba(201,168,76,.15)}
+.sf-duration{position:absolute;bottom:16px;right:16px;background:rgba(0,0,0,.6);color:var(--white);font-size:.72rem;padding:4px 10px;border-radius:var(--r4)}
+.sf-info h2{font-family:'Cinzel',serif;font-size:clamp(1.4rem,2.5vw,2rem);color:var(--white);line-height:1.2;margin-top:12px}
+.sf-speaker{display:flex;align-items:center;gap:12px;margin-top:20px;padding:14px;background:rgba(255,255,255,.04);border-radius:var(--r12);border:1px solid rgba(255,255,255,.06)}
+.sf-actions{display:flex;gap:10px;margin-top:24px;flex-wrap:wrap}
+@media(max-width:900px){.sf-grid{grid-template-columns:1fr}}
+
+/* STATS */
+.stats-section{background:var(--midnight)}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:48px}
+.stat-card{text-align:center;padding:36px 24px;border-radius:var(--r20);background:var(--navy2);border:1px solid rgba(255,255,255,.06);transition:all .3s}
+.stat-card:hover{border-color:rgba(201,168,76,.25);transform:translateY(-4px)}
+.stat-num{font-family:'Cinzel',serif;font-size:clamp(2rem,4vw,3rem);font-weight:700;color:var(--gold);line-height:1;display:block}
+.stat-plus{color:var(--gold2);font-size:.7em}
+.stat-label{color:var(--muted2);font-size:.82rem;margin-top:8px;letter-spacing:.5px}
+@media(max-width:768px){.stats-grid{grid-template-columns:1fr 1fr}}
+
+/* TESTIMONIALS */
+.testimonials-section{background:var(--navy);overflow:hidden}
+.testi-track-wrap{overflow:hidden;margin-top:48px;padding:4px 0}
+.testi-track{display:flex;gap:20px;animation:testi-scroll 32s linear infinite;width:max-content}
+.testi-track:hover{animation-play-state:paused}
+@keyframes testi-scroll{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+.testi-card{width:320px;flex-shrink:0;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);border-radius:var(--r20);padding:28px;transition:all .3s}
+.testi-card:hover{border-color:rgba(201,168,76,.2);background:rgba(255,255,255,.07)}
+.testi-stars{color:var(--gold);font-size:.82rem;margin-bottom:14px}
+.testi-quote{font-family:'Cormorant Garamond',serif;font-size:1.05rem;font-style:italic;color:var(--white);line-height:1.6;margin-bottom:20px;opacity:.85}
+.testi-quote::before{content:'"';color:var(--gold);font-size:2rem;line-height:0;vertical-align:-.35em;margin-right:4px}
+.testi-author{display:flex;align-items:center;gap:12px}
+.testi-author-name{font-weight:600;font-size:.88rem;color:var(--white)}
+.testi-author-role{font-size:.74rem;color:var(--muted2)}
+
+/* JOIN CTA */
+.join-cta-section{background:var(--midnight);text-align:center}
+.join-cta-inner{max-width:640px;margin:0 auto;padding:0 20px}
+
+/* ===================================================
+   PAGE: DASHBOARD
+=================================================== */
+#page-dashboard{background:var(--midnight);padding-top:var(--nav-h);flex-direction:row;min-height:100vh}
+
+/* SIDEBAR */
+.dash-sidebar{width:var(--sidebar-w);flex-shrink:0;background:var(--navy);border-right:1px solid rgba(255,255,255,.06);padding:24px 16px;display:flex;flex-direction:column;gap:4px;position:sticky;top:var(--nav-h);height:calc(100vh - var(--nav-h));overflow-y:auto}
+.sidebar-section-title{font-size:.65rem;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.25);padding:8px 12px;margin-top:8px}
+.sidebar-item{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:var(--r8);color:rgba(255,255,255,.55);font-size:.85rem;font-weight:500;cursor:pointer;transition:all var(--t)}
+.sidebar-item:hover{background:rgba(255,255,255,.06);color:var(--white)}
+.sidebar-item.active{background:var(--gold4);color:var(--gold2);border:1px solid rgba(201,168,76,.15)}
+.sidebar-icon{font-size:1rem;width:20px;text-align:center;flex-shrink:0}
+.sidebar-badge{margin-left:auto;background:var(--red);color:var(--white);font-size:.65rem;padding:2px 6px;border-radius:var(--rfull);font-weight:700}
+
+/* DASHBOARD MAIN */
+.dash-main{flex:1;padding:32px;overflow-y:auto;min-height:0}
+.dash-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:28px;flex-wrap:wrap;gap:16px}
+.dash-greeting{font-family:'Cinzel',serif;font-size:1.6rem;color:var(--white)}
+.dash-greeting-sub{color:var(--muted2);font-size:.85rem;margin-top:4px}
+.dash-grid{display:grid;grid-template-columns:1fr 1fr 1fr;grid-template-rows:auto;gap:20px}
+
+/* Welcome card */
+.welcome-card{background:linear-gradient(135deg,rgba(201,168,76,.15),rgba(201,168,76,.05));border:1px solid rgba(201,168,76,.2);border-radius:var(--r20);padding:28px;grid-column:span 2;position:relative;overflow:hidden}
+.welcome-card::before{content:'✝';position:absolute;right:20px;top:-10px;font-size:8rem;color:rgba(201,168,76,.08)}
+.welcome-name{font-family:'Cinzel',serif;font-size:1.4rem;color:var(--white);margin-bottom:4px}
+.welcome-next-event{display:flex;align-items:center;gap:10px;padding:12px;background:rgba(255,255,255,.06);border-radius:var(--r8);margin-top:16px;cursor:pointer;transition:all var(--t)}
+.welcome-next-event:hover{background:rgba(255,255,255,.1)}
+
+/* Giving summary */
+.giving-card{background:var(--navy2);border:1px solid rgba(255,255,255,.06);border-radius:var(--r20);padding:24px;grid-column:span 1}
+.giving-total{font-family:'Cinzel',serif;font-size:2rem;font-weight:700;color:var(--gold);margin-top:8px}
+.giving-chart{height:80px;display:flex;align-items:flex-end;gap:4px;margin-top:16px}
+.giving-bar{flex:1;background:rgba(201,168,76,.15);border-radius:3px 3px 0 0;position:relative;transition:all .3s;cursor:pointer;min-height:8px}
+.giving-bar:hover{background:rgba(201,168,76,.35)}
+.giving-bar-active{background:rgba(201,168,76,.5)}
+
+/* Spiritual tracker */
+.spiritual-card{background:var(--navy2);border:1px solid rgba(255,255,255,.06);border-radius:var(--r20);padding:24px;grid-column:span 2}
+.streak-row{display:flex;align-items:center;gap:8px;margin-top:14px;flex-wrap:wrap}
+.streak-day{width:32px;height:32px;border-radius:var(--r8);display:flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:600;background:rgba(255,255,255,.05);color:rgba(255,255,255,.3)}
+.streak-day.done{background:rgba(201,168,76,.2);color:var(--gold2)}
+.streak-day.today{background:var(--gold);color:var(--midnight)}
+
+/* Events list */
+.events-card{background:var(--navy2);border:1px solid rgba(255,255,255,.06);border-radius:var(--r20);padding:24px;grid-column:span 1}
+.event-list-item{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.05)}
+.event-list-item:last-child{border-bottom:none}
+.event-date-mini{width:40px;text-align:center;flex-shrink:0}
+.event-date-mini-day{font-family:'Cinzel',serif;font-size:1.2rem;font-weight:700;color:var(--gold);line-height:1}
+.event-date-mini-mo{font-size:.62rem;color:rgba(255,255,255,.3);text-transform:uppercase;letter-spacing:1px}
+.event-list-title{font-size:.85rem;font-weight:600;color:var(--white);margin-bottom:2px}
+.event-list-sub{font-size:.75rem;color:var(--muted2)}
+
+/* Volunteer */
+.vol-card{background:var(--navy2);border:1px solid rgba(255,255,255,.06);border-radius:var(--r20);padding:24px;grid-column:span 3}
+.vol-item{display:flex;align-items:center;gap:14px;padding:12px;background:rgba(255,255,255,.03);border-radius:var(--r8);margin-top:10px}
+.vol-icon{font-size:1.3rem;width:44px;height:44px;background:rgba(201,168,76,.1);border-radius:var(--r8);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.vol-title{font-size:.88rem;font-weight:600;color:var(--white)}
+.vol-meta{font-size:.75rem;color:var(--muted2);margin-top:2px}
+
+@media(max-width:1024px){.dash-sidebar{display:none}.dash-grid{grid-template-columns:1fr 1fr}.welcome-card,.spiritual-card,.vol-card{grid-column:span 2}}
+@media(max-width:640px){.dash-grid{grid-template-columns:1fr}.welcome-card,.spiritual-card,.vol-card,.giving-card,.events-card{grid-column:span 1}.dash-main{padding:20px}}
+
+/* ===================================================
+   PAGE: SERMONS
+=================================================== */
+#page-sermons{background:var(--midnight);padding-top:var(--nav-h)}
+.sermons-hero{background:linear-gradient(180deg,var(--navy) 0%,var(--midnight) 100%);padding:60px 0 0}
+.sermon-search-row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:28px}
+.sermon-search-box{display:flex;align-items:center;gap:10px;flex:1;min-width:200px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:var(--r8);padding:11px 16px}
+.sermon-search-box input{background:none;border:none;color:var(--white);font-size:.9rem;flex:1;font-family:inherit}
+.sermon-search-box input::placeholder{color:rgba(255,255,255,.3)}
+.sermon-filters-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px;padding-bottom:28px}
+.filter-chip{padding:7px 16px;border-radius:var(--rfull);border:1px solid rgba(255,255,255,.1);background:transparent;color:rgba(255,255,255,.5);font-size:.78rem;font-weight:500;cursor:pointer;transition:all var(--t);font-family:inherit}
+.filter-chip:hover,.filter-chip.active{background:var(--gold4);border-color:rgba(201,168,76,.35);color:var(--gold2)}
+.sermons-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;padding:40px 0 80px}
+.sermon-card{border-radius:var(--r16);overflow:hidden;background:var(--navy2);border:1px solid rgba(255,255,255,.06);cursor:pointer;transition:all .3s}
+.sermon-card:hover{transform:translateY(-5px);box-shadow:var(--sh2);border-color:rgba(201,168,76,.2)}
+.sc-thumb{height:185px;position:relative;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--navy) 0%,var(--midnight) 100%)}
+.sc-thumb-icon{font-size:3rem;opacity:.2}
+.sc-play-over{position:absolute;inset:0;background:rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .3s}
+.sermon-card:hover .sc-play-over{opacity:1}
+.sc-play-btn{width:56px;height:56px;background:var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.3rem}
+.sc-dur{position:absolute;bottom:10px;right:10px;background:rgba(0,0,0,.65);color:var(--white);font-size:.7rem;padding:3px 8px;border-radius:var(--r4)}
+.sc-body{padding:18px}
+.sc-topic{font-size:.68rem;color:var(--gold);font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:7px}
+.sc-title{font-family:'Cormorant Garamond',serif;font-size:1.15rem;font-weight:600;color:var(--white);line-height:1.3;margin-bottom:10px}
+.sc-meta{display:flex;justify-content:space-between;font-size:.75rem;color:var(--muted2)}
+.sc-speaker{display:flex;align-items:center;gap:7px}
+.sc-actions{padding:12px 18px;border-top:1px solid rgba(255,255,255,.05);display:flex;gap:8px}
+@media(max-width:900px){.sermons-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:540px){.sermons-grid{grid-template-columns:1fr}}
+
+/* SERMON DETAIL */
+.sermon-detail{padding:40px 0 80px}
+.sd-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:40px}
+.sd-player{border-radius:var(--r16);overflow:hidden;background:var(--navy);aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;position:relative}
+.sd-player-bg{position:absolute;inset:0;background:linear-gradient(135deg,var(--navy),var(--midnight));display:flex;align-items:center;justify-content:center;font-size:10rem;opacity:.08}
+.sd-play{position:absolute;width:76px;height:76px;background:var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.8rem;cursor:pointer;transition:all .3s;box-shadow:0 0 0 0 rgba(201,168,76,.4)}
+.sd-play:hover{box-shadow:0 0 0 18px rgba(201,168,76,.12);transform:scale(1.06)}
+.sd-side-info{}
+.sd-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
+.sd-action-btn{flex:1;min-width:0}
+.sd-notes{background:var(--navy2);border:1px solid rgba(255,255,255,.06);border-radius:var(--r16);padding:24px;margin-top:32px}
+.notes-title{font-weight:700;font-size:.88rem;color:var(--white);margin-bottom:14px;display:flex;align-items:center;gap:8px}
+.notes-textarea{width:100%;min-height:120px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:var(--r8);color:var(--white);font-size:.88rem;padding:12px;resize:vertical;font-family:inherit;line-height:1.6}
+.notes-textarea:focus{border-color:rgba(201,168,76,.35);outline:none}
+.sd-comments{margin-top:32px}
+.comment-item{padding:14px 0;border-bottom:1px solid rgba(255,255,255,.05);display:flex;gap:12px}
+.comment-body-text{font-size:.85rem;color:rgba(255,255,255,.7);line-height:1.5;margin-top:4px}
+.comment-meta{font-size:.72rem;color:var(--muted2);margin-top:6px}
+.related-section{margin-top:40px;padding-top:32px;border-top:1px solid rgba(255,255,255,.06)}
+.related-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:16px}
+@media(max-width:900px){.sd-grid{grid-template-columns:1fr}.related-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:540px){.related-grid{grid-template-columns:1fr}}
+
+/* ===================================================
+   PAGE: EVENTS
+=================================================== */
+#page-events{background:var(--midnight);padding-top:var(--nav-h)}
+.events-hero{padding:60px 0 0;background:linear-gradient(180deg,var(--navy) 0%,var(--midnight) 100%)}
+.cal-toggle{display:flex;gap:0;background:rgba(255,255,255,.06);border-radius:var(--r8);padding:3px;margin-top:24px;width:fit-content}
+.cal-toggle-btn{padding:8px 20px;border-radius:6px;font-size:.8rem;font-weight:600;color:rgba(255,255,255,.5);cursor:pointer;transition:all var(--t)}
+.cal-toggle-btn.active{background:var(--gold);color:var(--midnight)}
+.events-main-grid{display:grid;grid-template-columns:1fr 360px;gap:32px;padding:40px 0 80px}
+.big-calendar{background:var(--navy2);border:1px solid rgba(255,255,255,.06);border-radius:var(--r20);padding:28px}
+.cal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px}
+.cal-month-title{font-family:'Cinzel',serif;font-size:1.3rem;color:var(--white)}
+.cal-arrows{display:flex;gap:6px}
+.cal-arrow-btn{width:34px;height:34px;border-radius:var(--r8);background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.09);color:var(--white);font-size:.85rem;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all var(--t)}
+.cal-arrow-btn:hover{background:var(--gold4);border-color:rgba(201,168,76,.3)}
+.cal-dow{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-bottom:8px}
+.cal-dow-label{text-align:center;font-size:.68rem;color:rgba(255,255,255,.3);font-weight:700;letter-spacing:.5px;text-transform:uppercase;padding:4px 0}
+.cal-cells{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.cal-cell{aspect-ratio:1;display:flex;align-items:center;justify-content:center;border-radius:var(--r8);font-size:.82rem;color:rgba(255,255,255,.45);cursor:pointer;transition:all var(--t);position:relative}
+.cal-cell:hover{background:rgba(255,255,255,.06);color:var(--white)}
+.cal-cell.today{background:var(--gold);color:var(--midnight);font-weight:700}
+.cal-cell.has-event::after{content:'';position:absolute;bottom:3px;width:5px;height:5px;background:var(--gold2);border-radius:50%}
+.cal-cell.today.has-event::after{background:var(--midnight)}
+.cal-cell.dim{opacity:.25}
+.events-side-list{display:flex;flex-direction:column;gap:14px}
+.event-card-list{background:var(--navy2);border:1px solid rgba(255,255,255,.06);border-radius:var(--r14,var(--r16));padding:16px 18px;display:flex;gap:14px;cursor:pointer;transition:all .3s}
+.event-card-list:hover{border-color:rgba(201,168,76,.25);transform:translateX(4px)}
+.ecl-date{flex-shrink:0;width:44px;text-align:center;background:var(--gold4);border-radius:var(--r8);padding:8px 4px;border:1px solid rgba(201,168,76,.15)}
+.ecl-day{font-family:'Cinzel',serif;font-size:1.3rem;font-weight:700;color:var(--gold);line-height:1;display:block}
+.ecl-mo{font-size:.62rem;color:rgba(255,255,255,.35);text-transform:uppercase;letter-spacing:1px}
+.ecl-info-title{font-size:.9rem;font-weight:700;color:var(--white);margin-bottom:4px}
+.ecl-info-sub{font-size:.75rem;color:var(--muted2);line-height:1.4}
+@media(max-width:900px){.events-main-grid{grid-template-columns:1fr}}
+
+/* EVENT DETAIL */
+.event-detail{padding:40px 0 80px}
+.ed-banner{height:260px;border-radius:var(--r20);background:linear-gradient(135deg,var(--navy),var(--midnight));display:flex;align-items:center;justify-content:center;font-size:8rem;opacity:.3;position:relative;overflow:hidden;margin-bottom:32px}
+.ed-grid{display:grid;grid-template-columns:1fr 340px;gap:32px}
+.ed-map{height:180px;background:var(--navy2);border-radius:var(--r12);border:1px solid rgba(255,255,255,.06);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;margin-top:20px}
+.ed-map::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent,transparent 20px,rgba(255,255,255,.02) 20px,rgba(255,255,255,.02) 21px),repeating-linear-gradient(90deg,transparent,transparent 20px,rgba(255,255,255,.02) 20px,rgba(255,255,255,.02) 21px)}
+.ed-attendees{display:flex;margin-top:12px}
+.ed-attendee-av{width:32px;height:32px;border-radius:50%;background:var(--navy3);border:2px solid var(--navy2);margin-left:-10px;display:flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:700;color:var(--gold)}
+.ed-attendee-av:first-child{margin-left:0}
+.ed-rsvp-card{background:var(--navy2);border:1px solid rgba(255,255,255,.06);border-radius:var(--r16);padding:24px;position:sticky;top:calc(var(--nav-h) + 20px)}
+@media(max-width:768px){.ed-grid{grid-template-columns:1fr}}
+
+/* ===================================================
+   PAGE: MINISTRIES
+=================================================== */
+#page-ministries{background:var(--midnight);padding-top:var(--nav-h)}
+.min-hero{background:linear-gradient(180deg,var(--navy) 0%,var(--midnight) 100%);padding:60px 0 48px}
+.ministries-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;padding:48px 0 80px}
+.min-card{border-radius:var(--r20);overflow:hidden;background:var(--navy2);border:1px solid rgba(255,255,255,.06);cursor:pointer;transition:all .35s}
+.min-card:hover{transform:translateY(-6px);box-shadow:var(--sh2);border-color:rgba(201,168,76,.2)}
+.min-card-img{height:220px;background:linear-gradient(135deg,var(--navy),var(--midnight));position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.min-card-emoji{font-size:5rem;opacity:.2;position:absolute;transition:all .4s;transform:scale(1)}
+.min-card:hover .min-card-emoji{transform:scale(1.15);opacity:.3}
+.min-card-join{position:absolute;top:14px;right:14px;opacity:0;transform:translateY(-6px);transition:all .3s}
+.min-card:hover .min-card-join{opacity:1;transform:translateY(0)}
+.min-card-body{padding:22px}
+.min-card-name{font-family:'Cinzel',serif;font-size:1.1rem;color:var(--white);margin-bottom:7px}
+.min-card-desc{font-size:.82rem;color:var(--muted2);line-height:1.5}
+.min-card-foot{padding:14px 22px;border-top:1px solid rgba(255,255,255,.05);display:flex;justify-content:space-between;align-items:center;font-size:.78rem;color:var(--muted2)}
+@media(max-width:900px){.ministries-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:540px){.ministries-grid{grid-template-columns:1fr}}
+
+/* MINISTRY DETAIL */
+.min-detail{padding:40px 0 80px}
+.min-detail-grid{display:grid;grid-template-columns:1fr 340px;gap:32px}
+.min-leader-card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);border-radius:var(--r16);padding:20px;display:flex;align-items:center;gap:16px;margin-bottom:12px}
+.min-gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:20px}
+.min-gallery-img{aspect-ratio:1;border-radius:var(--r8);background:var(--navy2);display:flex;align-items:center;justify-content:center;font-size:1.8rem;border:1px solid rgba(255,255,255,.06);cursor:pointer;transition:all .3s}
+.min-gallery-img:hover{border-color:rgba(201,168,76,.3);transform:scale(.97)}
+.min-join-card{background:var(--navy2);border:1px solid rgba(255,255,255,.06);border-radius:var(--r16);padding:24px;position:sticky;top:calc(var(--nav-h) + 20px)}
+@media(max-width:768px){.min-detail-grid{grid-template-columns:1fr}}
+
+/* ===================================================
+   PAGE: GIVE
+=================================================== */
+#page-give{background:var(--midnight);padding-top:var(--nav-h)}
+.give-hero{padding:60px 0 48px;background:linear-gradient(180deg,var(--navy) 0%,var(--midnight) 100%)}
+.give-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;padding:48px 0 80px}
+.give-form-card{background:var(--navy2);border:1px solid rgba(255,255,255,.07);border-radius:var(--r24);padding:36px}
+.give-form-title{font-family:'Cinzel',serif;font-size:1.5rem;color:var(--white);margin-bottom:24px}
+.amount-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:18px}
+.amount-btn{padding:14px 8px;border-radius:var(--r8);border:1.5px solid rgba(255,255,255,.1);background:transparent;color:rgba(255,255,255,.65);font-size:.95rem;font-weight:700;cursor:pointer;transition:all var(--t);font-family:inherit}
+.amount-btn:hover,.amount-btn.sel{background:var(--gold4);border-color:var(--gold);color:var(--gold2)}
+.freq-tabs{display:flex;gap:0;background:rgba(255,255,255,.05);border-radius:var(--r8);padding:3px;margin-bottom:18px}
+.freq-tab{flex:1;padding:9px;text-align:center;border-radius:6px;font-size:.8rem;font-weight:600;color:rgba(255,255,255,.4);cursor:pointer;transition:all var(--t)}
+.freq-tab.active{background:var(--gold);color:var(--midnight)}
+.pay-methods{display:flex;gap:8px;margin-bottom:20px;flex-wrap:wrap}
+.pay-method{flex:1;min-width:80px;padding:12px 8px;border:1.5px solid rgba(255,255,255,.1);border-radius:var(--r8);text-align:center;cursor:pointer;font-size:.78rem;font-weight:600;color:rgba(255,255,255,.45);transition:all var(--t)}
+.pay-method:hover,.pay-method.sel{border-color:rgba(201,168,76,.4);background:var(--gold4);color:var(--gold2)}
+.impact-col{}
+.impact-title{font-family:'Cinzel',serif;font-size:1.4rem;color:var(--white);margin-bottom:24px}
+.impact-item{margin-bottom:22px}
+.impact-hdr{display:flex;justify-content:space-between;margin-bottom:7px;font-size:.85rem}
+.impact-name{color:rgba(255,255,255,.65)}
+.impact-pct{color:var(--gold);font-weight:700}
+.impact-goal{font-size:.73rem;color:rgba(255,255,255,.3);margin-top:5px}
+.total-raised-box{background:var(--gold4);border:1px solid rgba(201,168,76,.2);border-radius:var(--r16);padding:24px;text-align:center;margin-top:32px}
+.tr-num{font-family:'Cinzel',serif;font-size:2.2rem;font-weight:700;color:var(--gold);display:block}
+.tr-label{color:rgba(255,255,255,.4);font-size:.8rem;margin-top:4px}
+.donor-strip{display:flex;gap:-8px;margin-top:12px;justify-content:center}
+@media(max-width:768px){.give-grid{grid-template-columns:1fr}}
+
+/* ===================================================
+   PAGE: COMMUNITY
+=================================================== */
+#page-community{background:var(--midnight);padding-top:var(--nav-h)}
+.community-hero{padding:60px 0 48px;background:linear-gradient(180deg,var(--navy) 0%,var(--midnight) 100%)}
+.community-grid{display:grid;grid-template-columns:1fr 300px;gap:32px;padding:40px 0 80px}
+.prayer-wall{}
+.new-prayer-box{background:var(--navy2);border:1px solid rgba(255,255,255,.07);border-radius:var(--r16);padding:20px;margin-bottom:24px}
+.prayer-card{background:var(--navy2);border:1px solid rgba(255,255,255,.06);border-radius:var(--r16);padding:22px;margin-bottom:14px;transition:all .3s}
+.prayer-card:hover{border-color:rgba(201,168,76,.2)}
+.prayer-card-header{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:12px}
+.prayer-text{font-size:.9rem;color:rgba(255,255,255,.75);line-height:1.65}
+.prayer-actions{display:flex;gap:8px;margin-top:14px;padding-top:14px;border-top:1px solid rgba(255,255,255,.05)}
+.prayer-action-btn{display:flex;align-items:center;gap:6px;padding:7px 14px;border-radius:var(--rfull);background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);color:rgba(255,255,255,.5);font-size:.78rem;cursor:pointer;transition:all var(--t);font-family:inherit}
+.prayer-action-btn:hover,.prayer-action-btn.prayed{background:var(--gold4);border-color:rgba(201,168,76,.3);color:var(--gold2)}
+.community-side{}
+.side-section-title{font-size:.72rem;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.3);font-weight:700;margin-bottom:12px}
+.small-group-item{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:var(--r8);background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.05);margin-bottom:8px;cursor:pointer;transition:all var(--t)}
+.small-group-item:hover{background:rgba(255,255,255,.07);border-color:rgba(201,168,76,.2)}
+.trending-item{padding:10px 0;border-bottom:1px solid rgba(255,255,255,.05);cursor:pointer;display:flex;align-items:flex-start;gap:8px}
+.trending-num{font-family:'Cinzel',serif;font-size:1.1rem;color:rgba(255,255,255,.15);font-weight:700;flex-shrink:0;line-height:1.2}
+.trending-text{font-size:.82rem;color:rgba(255,255,255,.55);line-height:1.4;transition:color var(--t)}
+.trending-item:hover .trending-text{color:var(--gold2)}
+@media(max-width:768px){.community-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<!-- ===================== HEADER ===================== -->
+<header id="mainHeader">
+  <div class="header-inner">
+    <a href="#" class="header-logo" onclick="navigate('home'); return false;">
+      <div class="header-logo-cross">
+        <svg viewBox="0 0 32 32" fill="none">
+          <rect x="13" y="3" width="6" height="26" rx="2" fill="#C9A84C"/>
+          <rect x="5" y="10" width="22" height="6" rx="2" fill="#C9A84C"/>
+        </svg>
+      </div>
+      <div class="header-logo-text">Grace Covenant<small>CHURCH · EST. 1987</small></div>
+    </a>
+    <nav class="header-nav">
+      <div class="nav-item active" onclick="navigate('home')" data-page="home">Home</div>
+      <div class="nav-item" onclick="navigate('sermons')" data-page="sermons">Sermons</div>
+      <div class="nav-item" onclick="navigate('events')" data-page="events">Events</div>
+      <div class="nav-item" onclick="navigate('ministries')" data-page="ministries">Ministries</div>
+      <div class="nav-item" onclick="navigate('community')" data-page="community">Community</div>
+      <div class="nav-item" onclick="navigate('give')" data-page="give">Give</div>
+    </nav>
+    <div class="header-actions">
+      <div class="header-search-wrap" id="searchWrap">
+        <input class="header-search-input" id="headerSearchInput" placeholder="Search...">
+      </div>
+      <button class="btn btn-icon btn-dark search-btn-wrap" onclick="toggleSearch()" style="position:relative;">
+        🔍
+      </button>
+      <button class="btn btn-icon btn-dark" onclick="showNotifications()" style="position:relative;">
+        🔔<span class="notif-dot"></span>
+      </button>
+      <button class="btn btn-gold btn-sm" id="headerLoginBtn" onclick="openLoginModal()">
+        👤 Sign In
+      </button>
+      <button class="hamburger" id="hamburgerBtn" onclick="toggleMobileNav()">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- MOBILE NAV DRAWER -->
+<nav id="mobileNav">
+  <div class="mobile-nav-item active" onclick="navigate('home'); closeMobileNav()"><span class="mobile-nav-icon">🏠</span>Home</div>
+  <div class="mobile-nav-item" onclick="navigate('sermons'); closeMobileNav()"><span class="mobile-nav-icon">🎙️</span>Sermons</div>
+  <div class="mobile-nav-item" onclick="navigate('events'); closeMobileNav()"><span class="mobile-nav-icon">📅</span>Events</div>
+  <div class="mobile-nav-item" onclick="navigate('ministries'); closeMobileNav()"><span class="mobile-nav-icon">🤝</span>Ministries</div>
+  <div class="mobile-nav-item" onclick="navigate('community'); closeMobileNav()"><span class="mobile-nav-icon">💬</span>Community</div>
+  <div class="mobile-nav-item" onclick="navigate('give'); closeMobileNav()"><span class="mobile-nav-icon">💛</span>Give</div>
+  <div class="mobile-nav-item" onclick="navigate('dashboard'); closeMobileNav()"><span class="mobile-nav-icon">📊</span>My Dashboard</div>
+  <div style="margin-top:auto;padding-top:20px">
+    <button class="btn btn-gold w100" onclick="openLoginModal();closeMobileNav()">👤 Sign In / Register</button>
+  </div>
+</nav>
+
+<!-- BOTTOM MOBILE NAV -->
+<nav id="bottomNav">
+  <div class="bottom-nav-item active" data-bnav="home" onclick="navigate('home'); setActiveBottomNav(this)">
+    <span class="bnav-icon">🏠</span><span class="bnav-label">Home</span>
+  </div>
+  <div class="bottom-nav-item" data-bnav="sermons" onclick="navigate('sermons'); setActiveBottomNav(this)">
+    <span class="bnav-icon">🎙️</span><span class="bnav-label">Sermons</span>
+  </div>
+  <div class="bottom-nav-item" data-bnav="events" onclick="navigate('events'); setActiveBottomNav(this)">
+    <span class="bnav-icon">📅</span><span class="bnav-label">Events</span>
+  </div>
+  <div class="bottom-nav-item" data-bnav="give" onclick="navigate('give'); setActiveBottomNav(this)">
+    <span class="bnav-icon">💛</span><span class="bnav-label">Give</span>
+  </div>
+  <div class="bottom-nav-item" data-bnav="dashboard" onclick="navigate('dashboard'); setActiveBottomNav(this)">
+    <span class="bnav-icon">👤</span><span class="bnav-label">Profile</span>
+  </div>
+</nav>
+
+<!-- ===================== PAGES ===================== -->
+
+<!-- ======= HOME ======= -->
+<div class="page active" id="page-home">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-video-bg">
+      <div class="hero-video-bg-inner">
+        <div class="hero-geo">
+          <div class="hero-geo-ring"></div>
+          <div class="hero-geo-ring"></div>
+          <div class="hero-geo-ring"></div>
+        </div>
+        <div class="hero-mesh"></div>
+        <div class="hero-particles" id="heroParticles"></div>
+      </div>
+    </div>
+    <div class="hero-overlay"></div>
+
+    <!-- Live badge -->
+    <div class="hero-live">
+      <span class="badge badge-live">⦿ LIVE NOW · 2,341 watching</span>
+    </div>
+
+    <div class="hero-content">
+      <div class="hero-eyebrow">
+        <span class="hero-eyebrow-dot"></span>
+        Sunday Services — 8:00 AM & 10:30 AM
+      </div>
+      <h1 class="hero-title">
+        Welcome to<br>Grace Covenant
+        <span>Belong. Grow. Serve.</span>
+      </h1>
+      <p class="hero-sub">A vibrant community of faith in Mombasa. Every person matters. Every story counts. Come as you are.</p>
+      <div class="hero-ctas">
+        <button class="btn btn-gold btn-lg" onclick="showToast('📡 Connecting to live stream...','🎥')">
+          ▶&nbsp; Watch Live
+        </button>
+        <button class="btn btn-outline btn-lg" onclick="openPlanVisitModal()">
+          📅&nbsp; Plan a Visit
+        </button>
+      </div>
+    </div>
+
+    <div class="hero-scroll">
+      <span>Scroll</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- QUICK ACTIONS -->
+  <div class="quick-actions">
+    <div class="qa-grid">
+      <div class="qa-card" onclick="navigate('sermons')" tabindex="0">
+        <div class="qa-icon">🎙️</div>
+        <div class="qa-title">Watch Sermons</div>
+        <div class="qa-sub">Stream or download any message from our library</div>
+        <div class="qa-arrow">Explore →</div>
+      </div>
+      <div class="qa-card" onclick="navigate('events')" tabindex="0">
+        <div class="qa-icon">📅</div>
+        <div class="qa-title">Upcoming Events</div>
+        <div class="qa-sub">RSVP to retreats, outreach days & services</div>
+        <div class="qa-arrow">View All →</div>
+      </div>
+      <div class="qa-card" onclick="navigate('ministries')" tabindex="0">
+        <div class="qa-icon">🤝</div>
+        <div class="qa-title">Join a Ministry</div>
+        <div class="qa-sub">Find your place to serve and grow alongside others</div>
+        <div class="qa-arrow">Find Yours →</div>
+      </div>
+      <div class="qa-card" onclick="navigate('give')" tabindex="0">
+        <div class="qa-icon">💛</div>
+        <div class="qa-title">Give Online</div>
+        <div class="qa-sub">Support the mission via M-Pesa, card or PayPal</div>
+        <div class="qa-arrow">Give Now →</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- THIS WEEK -->
+  <section class="section week-section">
+    <div class="container">
+      <div class="flex jc-sb ai-e wrap gap16">
+        <div>
+          <div class="label">This Week</div>
+          <h2 class="section-heading light" style="margin-top:10px">What's Happening at Church</h2>
+        </div>
+        <div class="flex ai-c gap16">
+          <div style="text-align:right">
+            <div style="font-size:.72rem;color:var(--muted2);letter-spacing:1px;text-transform:uppercase;margin-bottom:4px">Next Big Event</div>
+            <div class="flex gap8 ai-c" id="homeCountdown">
+              <div style="text-align:center"><span class="display" style="font-size:1.6rem;color:var(--gold)" id="hcd"></span><div style="font-size:.6rem;color:var(--muted2);letter-spacing:1px">DAYS</div></div>
+              <span style="color:var(--gold);font-size:1.3rem">:</span>
+              <div style="text-align:center"><span class="display" style="font-size:1.6rem;color:var(--gold)" id="hch"></span><div style="font-size:.6rem;color:var(--muted2);letter-spacing:1px">HRS</div></div>
+              <span style="color:var(--gold);font-size:1.3rem">:</span>
+              <div style="text-align:center"><span class="display" style="font-size:1.6rem;color:var(--gold)" id="hcm"></span><div style="font-size:.6rem;color:var(--muted2);letter-spacing:1px">MIN</div></div>
+              <span style="color:var(--gold);font-size:1.3rem">:</span>
+              <div style="text-align:center"><span class="display" style="font-size:1.6rem;color:var(--gold)" id="hcs"></span><div style="font-size:.6rem;color:var(--muted2);letter-spacing:1px">SEC</div></div>
+            </div>
+          </div>
+          <button class="btn btn-ghost btn-sm" onclick="navigate('events')">All Events</button>
+        </div>
+      </div>
+      <div class="week-scroll" id="weekScroll">
+        <div class="week-card" onclick="openEventModal('Youth Retreat 2025')">
+          <div class="week-card-img" style="background:linear-gradient(135deg,#1a3a2a,#0d2a1a)">🔥</div>
+          <div class="week-card-body">
+            <div class="week-card-tag"><span class="tag tag-youth">Youth</span></div>
+            <div class="week-card-title">Youth Retreat 2025</div>
+            <div class="week-card-meta"><span>📅 Apr 4–5</span><span>•</span><span>🕗 8:00 AM</span></div>
+          </div>
+          <div class="week-card-foot">
+            <span style="font-size:.75rem;color:var(--muted2)">Camp Omega</span>
+            <button class="btn btn-gold btn-sm" onclick="event.stopPropagation();showToast('✅ RSVP confirmed!','🎉')">RSVP</button>
+          </div>
+        </div>
+        <div class="week-card" onclick="openEventModal('Easter Sunrise Service')">
+          <div class="week-card-img" style="background:linear-gradient(135deg,#2a1a0d,#1a0d00)">🌅</div>
+          <div class="week-card-body">
+            <div class="week-card-tag"><span class="tag tag-worship">Worship</span></div>
+            <div class="week-card-title">Easter Sunrise Service</div>
+            <div class="week-card-meta"><span>📅 Apr 12</span><span>•</span><span>🕕 6:00 AM</span></div>
+          </div>
+          <div class="week-card-foot">
+            <span style="font-size:.75rem;color:var(--muted2)">Main Sanctuary</span>
+            <button class="btn btn-gold btn-sm" onclick="event.stopPropagation();showToast('✅ RSVP confirmed!','🎉')">RSVP</button>
+          </div>
+        </div>
+        <div class="week-card" onclick="openEventModal('Community Outreach Day')">
+          <div class="week-card-img" style="background:linear-gradient(135deg,#1a0d2a,#0d0818)">🌍</div>
+          <div class="week-card-body">
+            <div class="week-card-tag"><span class="tag tag-outreach">Outreach</span></div>
+            <div class="week-card-title">Community Outreach Day</div>
+            <div class="week-card-meta"><span>📅 Apr 19</span><span>•</span><span>🕗 7:00 AM</span></div>
+          </div>
+          <div class="week-card-foot">
+            <span style="font-size:.75rem;color:var(--muted2)">Likoni</span>
+            <button class="btn btn-gold btn-sm" onclick="event.stopPropagation();showToast('✅ RSVP confirmed!','🎉')">RSVP</button>
+          </div>
+        </div>
+        <div class="week-card" onclick="openEventModal('Men\'s Bible Study')">
+          <div class="week-card-img" style="background:linear-gradient(135deg,#0d1a2a,#060f18)">📖</div>
+          <div class="week-card-body">
+            <div class="week-card-tag"><span class="tag tag-study">Bible Study</span></div>
+            <div class="week-card-title">Men's Bible Study</div>
+            <div class="week-card-meta"><span>📅 Apr 26</span><span>•</span><span>🕖 6:00 PM</span></div>
+          </div>
+          <div class="week-card-foot">
+            <span style="font-size:.75rem;color:var(--muted2)">Conf. Room B</span>
+            <button class="btn btn-gold btn-sm" onclick="event.stopPropagation();showToast('✅ RSVP confirmed!','🎉')">RSVP</button>
+          </div>
+        </div>
+        <div class="week-card" onclick="openEventModal('Women\'s Conference 2025')">
+          <div class="week-card-img" style="background:linear-gradient(135deg,#2a0d1a,#180008)">💐</div>
+          <div class="week-card-body">
+            <div class="week-card-tag"><span class="tag tag-special">Special</span></div>
+            <div class="week-card-title">Women's Conference 2025</div>
+            <div class="week-card-meta"><span>📅 May 10–11</span><span>•</span><span>🕗 8:00 AM</span></div>
+          </div>
+          <div class="week-card-foot">
+            <span style="font-size:.75rem;color:var(--muted2)">Serena Hotel</span>
+            <button class="btn btn-gold btn-sm" onclick="event.stopPropagation();showToast('✅ RSVP confirmed!','🎉')">RSVP</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURED SERMON -->
+  <section class="section sermon-feature" id="featSermon">
+    <div class="container">
+      <div class="label">Featured Sermon</div>
+      <div class="sf-grid" style="margin-top:28px">
+        <div class="sf-player">
+          <div class="sf-player-bg">🕊️</div>
+          <div class="sf-play" onclick="showToast('▶ Playing: When God Seems Silent','🎥')">▶</div>
+          <div class="sf-duration">48:22</div>
+        </div>
+        <div class="sf-info">
+          <div class="label">Faith Series · Week 3</div>
+          <h2 style="font-family:'Cinzel',serif;font-size:clamp(1.4rem,2.5vw,2rem);color:var(--white);line-height:1.2;margin-top:10px">When God Seems Silent</h2>
+          <div class="sf-speaker">
+            <div class="avatar avatar-md" style="background:var(--navy3);color:var(--gold)">DM</div>
+            <div>
+              <div style="font-weight:700;font-size:.88rem;color:var(--white)">Pastor David Mwangi</div>
+              <div style="font-size:.75rem;color:var(--muted2)">Senior Pastor · Mar 24, 2025</div>
+            </div>
+          </div>
+          <p style="font-size:.88rem;color:var(--muted2);line-height:1.7;margin-top:16px">In one of the most powerful messages of the year, Pastor David walks through three seasons where God appears absent — and why His silence is never abandonment.</p>
+          <div class="sf-actions">
+            <button class="btn btn-gold" onclick="navigate('sermons');showToast('▶ Playing sermon...','🎥')">▶ Watch Now</button>
+            <button class="btn btn-ghost" onclick="showToast('💾 Saved to library','📚')">💾 Save</button>
+            <button class="btn btn-ghost" onclick="showToast('🔗 Link copied!','✅')">🔗 Share</button>
+          </div>
+          <div style="margin-top:20px;display:flex;gap:20px;font-size:.78rem;color:var(--muted2)">
+            <span>👁 12,400 views</span>
+            <span>👍 948 likes</span>
+            <span>💬 87 comments</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <section class="section stats-section">
+    <div class="container">
+      <div class="text-center">
+        <div class="label" style="justify-content:center">Community Impact</div>
+        <h2 class="section-heading light" style="margin-top:10px">God's Work Through Our Hands</h2>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-card">
+          <span class="stat-num" data-target="2400">0<span class="stat-plus">+</span></span>
+          <div class="stat-label">Active Members</div>
+        </div>
+        <div class="stat-card">
+          <span class="stat-num" data-target="37">0</span>
+          <div class="stat-label">Years of Ministry</div>
+        </div>
+        <div class="stat-card">
+          <span class="stat-num" data-target="12">0</span>
+          <div class="stat-label">Active Ministries</div>
+        </div>
+        <div class="stat-card">
+          <span class="stat-num" data-target="8">0<span class="stat-plus">+</span></span>
+          <div class="stat-label">Countries Reached</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="section-sm testimonials-section">
+    <div class="container">
+      <div class="label">Member Stories</div>
+      <h2 class="section-heading light" style="margin-top:10px">Transformed Lives</h2>
+    </div>
+    <div class="testi-track-wrap">
+      <div class="testi-track" id="testiTrack">
+        <!-- cards generated by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- PLAN YOUR VISIT CTA -->
+  <section class="section join-cta-section">
+    <div class="container">
+      <div class="join-cta-inner">
+        <div class="label" style="justify-content:center">Join Us</div>
+        <h2 class="section-heading light" style="margin-top:12px">Join Us This Sunday</h2>
+        <p class="section-sub light" style="margin:14px auto 32px">Whether it's your first time or your thousandth — there's a place for you at Grace Covenant.</p>
+        <div class="flex gap14 jc-c flex-wrap" style="gap:14px">
+          <button class="btn btn-gold btn-lg" onclick="openPlanVisitModal()">📅 Plan Your Visit</button>
+          <button class="btn btn-outline btn-lg" onclick="navigate('community')">💬 Prayer Requests</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div><!-- /page-home -->
+
+<!-- ======= MEMBER DASHBOARD ======= -->
+<div class="page dashboard-page" id="page-dashboard">
+  <aside class="dash-sidebar">
+    <div class="sidebar-section-title">Main</div>
+    <div class="sidebar-item active" onclick="highlightSidebar(this)"><span class="sidebar-icon">📊</span>Dashboard</div>
+    <div class="sidebar-item" onclick="highlightSidebar(this)"><span class="sidebar-icon">📅</span>My Events</div>
+    <div class="sidebar-item" onclick="highlightSidebar(this)"><span class="sidebar-icon">💛</span>My Giving</div>
+    <div class="sidebar-item" onclick="highlightSidebar(this)"><span class="sidebar-icon">🤝</span>My Ministries</div>
+    <div class="sidebar-item" onclick="highlightSidebar(this)"><span class="sidebar-icon">🎙️</span>Saved Sermons<span class="sidebar-badge">3</span></div>
+    <div class="sidebar-section-title">Community</div>
+    <div class="sidebar-item" onclick="highlightSidebar(this);navigate('community')"><span class="sidebar-icon">🙏</span>Prayer Wall</div>
+    <div class="sidebar-item" onclick="highlightSidebar(this)"><span class="sidebar-icon">👥</span>Small Groups</div>
+    <div class="sidebar-item" onclick="highlightSidebar(this)"><span class="sidebar-icon">📖</span>Bible Study</div>
+    <div class="sidebar-section-title">Account</div>
+    <div class="sidebar-item" onclick="highlightSidebar(this)"><span class="sidebar-icon">⚙️</span>Settings</div>
+    <div class="sidebar-item" onclick="highlightSidebar(this);showToast('👋 Signed out','✅')"><span class="sidebar-icon">🚪</span>Sign Out</div>
+  </aside>
+  <main class="dash-main">
+    <div class="dash-header">
+      <div>
+        <div class="dash-greeting">Welcome back, John 👋</div>
+        <div class="dash-greeting-sub">Thursday, April 2025 · Mombasa Campus</div>
+      </div>
+      <div class="flex ai-c gap12">
+        <button class="btn btn-icon btn-dark" onclick="showNotifications()" style="position:relative">🔔<span class="notif-dot"></span></button>
+        <div class="avatar avatar-md" style="background:var(--gold4);color:var(--gold);border:2px solid rgba(201,168,76,.3)">JM</div>
+      </div>
+    </div>
+
+    <div class="dash-grid">
+      <!-- Welcome card -->
+      <div class="welcome-card">
+        <div class="badge badge-green mb8">🟢 Active Member</div>
+        <div class="welcome-name">Good Morning, John Mutua</div>
+        <p style="color:var(--muted2);font-size:.85rem;margin-top:6px">You've been a member for 3 years. Keep growing in faith!</p>
+        <div class="welcome-next-event">
+          <span style="font-size:1.3rem">📅</span>
+          <div style="flex:1">
+            <div style="font-size:.82rem;font-weight:700;color:var(--white)">Next: Easter Sunrise Service</div>
+            <div style="font-size:.73rem;color:var(--muted2)">Apr 12 · 6:00 AM · Main Sanctuary</div>
+          </div>
+          <span style="font-size:.75rem;color:var(--gold)">RSVP'd ✓</span>
+        </div>
+        <div class="flex gap8 mt16">
+          <button class="btn btn-gold btn-sm" onclick="navigate('sermons')">▶ Latest Sermon</button>
+          <button class="btn btn-ghost btn-sm" onclick="showToast('📖 Opening devotional...','🙏')">📖 Today's Devotional</button>
+        </div>
+      </div>
+
+      <!-- Giving summary -->
+      <div class="giving-card">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <div style="font-size:.72rem;color:var(--muted2);letter-spacing:1.5px;text-transform:uppercase;font-weight:600">My Giving</div>
+          <span style="font-size:.72rem;color:var(--gold)">2025</span>
+        </div>
+        <div class="giving-total">KES 24,500</div>
+        <div style="font-size:.75rem;color:var(--muted2);margin-top:4px">+12% vs last year</div>
+        <div class="giving-chart" id="givingChart"></div>
+        <div style="display:flex;justify-content:space-between;font-size:.68rem;color:rgba(255,255,255,.2);margin-top:4px">
+          <span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span>
+        </div>
+        <button class="btn btn-ghost btn-sm w100 mt12" onclick="navigate('give')">Give Now</button>
+      </div>
+
+      <!-- Spiritual Tracker -->
+      <div class="spiritual-card">
+        <div style="font-size:.72rem;color:var(--muted2);letter-spacing:1.5px;text-transform:uppercase;font-weight:600;margin-bottom:12px">Spiritual Tracker</div>
+        <div class="flex gap24 wrap" style="gap:24px">
+          <div style="flex:1;min-width:140px">
+            <div style="font-size:.82rem;color:var(--white);font-weight:600;margin-bottom:8px">📖 Bible Reading — Romans</div>
+            <div class="progress-track">
+              <div class="progress-fill" style="width:0" data-target="68"></div>
+            </div>
+            <div style="font-size:.73rem;color:var(--muted2);margin-top:5px">68% complete · Ch. 10 of 16</div>
+          </div>
+          <div style="flex:1;min-width:140px">
+            <div style="font-size:.82rem;color:var(--white);font-weight:600;margin-bottom:8px">🙏 Prayer Journal</div>
+            <div class="progress-track">
+              <div class="progress-fill" style="width:0" data-target="85"></div>
+            </div>
+            <div style="font-size:.73rem;color:var(--muted2);margin-top:5px">85% — 17 of 20 days</div>
+          </div>
+        </div>
+        <div style="margin-top:16px">
+          <div style="font-size:.82rem;color:var(--white);font-weight:600;margin-bottom:10px">🔥 Devotional Streak — 12 days</div>
+          <div class="streak-row" id="streakRow"></div>
+        </div>
+      </div>
+
+      <!-- Events -->
+      <div class="events-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+          <div style="font-size:.72rem;color:var(--muted2);letter-spacing:1.5px;text-transform:uppercase;font-weight:600">Upcoming Events</div>
+          <button class="btn btn-ghost btn-sm" onclick="navigate('events')" style="font-size:.7rem;padding:4px 10px">See all</button>
+        </div>
+        <div class="event-list-item">
+          <div class="event-date-mini"><div class="event-date-mini-day">04</div><div class="event-date-mini-mo">Apr</div></div>
+          <div style="flex:1"><div class="event-list-title">Youth Retreat</div><div class="event-list-sub">Camp Omega</div></div>
+          <span class="badge badge-green" style="font-size:.65rem">RSVP'd</span>
+        </div>
+        <div class="event-list-item">
+          <div class="event-date-mini"><div class="event-date-mini-day">12</div><div class="event-date-mini-mo">Apr</div></div>
+          <div style="flex:1"><div class="event-list-title">Easter Sunrise</div><div class="event-list-sub">Main Sanctuary</div></div>
+          <span class="badge badge-green" style="font-size:.65rem">RSVP'd</span>
+        </div>
+        <div class="event-list-item">
+          <div class="event-date-mini"><div class="event-date-mini-day">19</div><div class="event-date-mini-mo">Apr</div></div>
+          <div style="flex:1"><div class="event-list-title">Outreach Day</div><div class="event-list-sub">Likoni</div></div>
+          <button class="btn btn-gold btn-sm" style="font-size:.7rem;padding:4px 10px" onclick="showToast('✅ RSVP confirmed!','🎉')">RSVP</button>
+        </div>
+      </div>
+
+      <!-- Volunteer -->
+      <div class="vol-card">
+        <div style="font-size:.72rem;color:var(--muted2);letter-spacing:1.5px;text-transform:uppercase;font-weight:600;margin-bottom:4px">My Volunteer Schedule</div>
+        <div class="flex gap12 wrap" style="gap:12px;margin-top:10px">
+          <div class="vol-item" style="flex:1;min-width:200px">
+            <div class="vol-icon">🎵</div>
+            <div>
+              <div class="vol-title">Worship Team — Vocals</div>
+              <div class="vol-meta">📅 Sun Apr 7 · 7:30 AM · Sanctuary Stage</div>
+            </div>
+            <span class="badge badge-gold" style="margin-left:auto;font-size:.65rem">Confirmed</span>
+          </div>
+          <div class="vol-item" style="flex:1;min-width:200px">
+            <div class="vol-icon">👶</div>
+            <div>
+              <div class="vol-title">Children's Check-in</div>
+              <div class="vol-meta">📅 Sun Apr 14 · 9:45 AM · Lobby</div>
+            </div>
+            <span class="badge badge-blue" style="margin-left:auto;font-size:.65rem">Pending</span>
+          </div>
+          <div class="vol-item" style="flex:1;min-width:200px">
+            <div class="vol-icon">🌍</div>
+            <div>
+              <div class="vol-title">Outreach Team Lead</div>
+              <div class="vol-meta">📅 Sat Apr 19 · 6:30 AM · Transport Hub</div>
+            </div>
+            <span class="badge badge-green" style="margin-left:auto;font-size:.65rem">Confirmed</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- ======= SERMONS ======= -->
+<div class="page" id="page-sermons">
+  <div class="sermons-hero">
+    <div class="container">
+      <div class="label">Media Library</div>
+      <h1 style="font-family:'Cinzel',serif;font-size:clamp(1.8rem,4vw,3rem);color:var(--white);margin-top:10px;line-height:1.15">Words That Transform</h1>
+      <p style="color:var(--muted2);font-size:.95rem;margin-top:10px;max-width:520px">Browse, stream, and download messages from our full library. Every sermon is designed to meet you where you are.</p>
+      <div class="sermon-search-row">
+        <div class="sermon-search-box">
+          <span style="color:var(--muted2)">🔍</span>
+          <input placeholder="Search sermons by title, speaker, topic...">
+        </div>
+        <select class="input" style="max-width:160px" onchange="showToast('🔍 Filtering by speaker...','📋')">
+          <option style="background:#0E1E30">All Speakers</option>
+          <option style="background:#0E1E30">Pastor David</option>
+          <option style="background:#0E1E30">Rev. Ruth</option>
+          <option style="background:#0E1E30">Deacon James</option>
+        </select>
+        <select class="input" style="max-width:140px" onchange="showToast('🔍 Filtering by date...','📋')">
+          <option style="background:#0E1E30">Any Date</option>
+          <option style="background:#0E1E30">This Month</option>
+          <option style="background:#0E1E30">This Year</option>
+        </select>
+      </div>
+      <div class="sermon-filters-row">
+        <button class="filter-chip active" onclick="filterActive(this)">All</button>
+        <button class="filter-chip" onclick="filterActive(this)">Faith</button>
+        <button class="filter-chip" onclick="filterActive(this)">Family</button>
+        <button class="filter-chip" onclick="filterActive(this)">Purpose</button>
+        <button class="filter-chip" onclick="filterActive(this)">Prayer</button>
+        <button class="filter-chip" onclick="filterActive(this)">Healing</button>
+        <button class="filter-chip" onclick="filterActive(this)">Leadership</button>
+        <button class="filter-chip" onclick="filterActive(this)">Finance</button>
+      </div>
+    </div>
+  </div>
+  <div class="container">
+    <div class="sermons-grid" id="sermonsGrid"><!-- filled by JS --></div>
+  </div>
+</div>
+
+<!-- ======= EVENTS ======= -->
+<div class="page" id="page-events">
+  <div class="events-hero">
+    <div class="container">
+      <div class="label">Calendar</div>
+      <h1 style="font-family:'Cinzel',serif;font-size:clamp(1.8rem,4vw,3rem);color:var(--white);margin-top:10px">What's Happening</h1>
+      <p style="color:var(--muted2);font-size:.95rem;margin-top:10px;max-width:500px">From worship nights to outreach missions — there's always something to be part of.</p>
+      <div class="cal-toggle">
+        <div class="cal-toggle-btn active" onclick="toggleCalView(this,'monthly')">Monthly</div>
+        <div class="cal-toggle-btn" onclick="toggleCalView(this,'weekly')">Weekly</div>
+        <div class="cal-toggle-btn" onclick="toggleCalView(this,'list')">List</div>
+      </div>
+    </div>
+  </div>
+  <div class="container">
+    <div class="events-main-grid">
+      <div>
+        <div class="big-calendar">
+          <div class="cal-head">
+            <div class="cal-month-title" id="evCalTitle">March 2025</div>
+            <div class="cal-arrows">
+              <button class="cal-arrow-btn" onclick="evChangeMonth(-1)">‹</button>
+              <button class="cal-arrow-btn" onclick="evChangeMonth(1)">›</button>
+            </div>
+          </div>
+          <div class="cal-dow">
+            <div class="cal-dow-label">Su</div><div class="cal-dow-label">Mo</div><div class="cal-dow-label">Tu</div>
+            <div class="cal-dow-label">We</div><div class="cal-dow-label">Th</div><div class="cal-dow-label">Fr</div><div class="cal-dow-label">Sa</div>
+          </div>
+          <div class="cal-cells" id="evCalCells"></div>
+        </div>
+        <div style="margin-top:20px">
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px">
+            <button class="filter-chip active" onclick="filterActive(this)">All Events</button>
+            <button class="filter-chip" onclick="filterActive(this)">Youth</button>
+            <button class="filter-chip" onclick="filterActive(this)">Worship</button>
+            <button class="filter-chip" onclick="filterActive(this)">Outreach</button>
+            <button class="filter-chip" onclick="filterActive(this)">Bible Study</button>
+            <button class="filter-chip" onclick="filterActive(this)">Special</button>
+          </div>
+        </div>
+      </div>
+      <div class="events-side-list" id="eventsSideList"><!-- filled by JS --></div>
+    </div>
+  </div>
+</div>
+
+<!-- ======= MINISTRIES ======= -->
+<div class="page" id="page-ministries">
+  <div class="min-hero">
+    <div class="container">
+      <div class="label">Get Involved</div>
+      <h1 style="font-family:'Cinzel',serif;font-size:clamp(1.8rem,4vw,3rem);color:var(--white);margin-top:10px">Find Your Ministry</h1>
+      <p style="color:var(--muted2);font-size:.95rem;margin-top:10px;max-width:520px">Every ministry is a team of passionate people serving with purpose. Discover yours today.</p>
+    </div>
+  </div>
+  <div class="container">
+    <div class="ministries-grid" id="ministriesGrid"><!-- filled by JS --></div>
+  </div>
+</div>
+
+<!-- ======= GIVE ======= -->
+<div class="page" id="page-give">
+  <div class="give-hero">
+    <div class="container">
+      <div class="label">Generosity</div>
+      <h1 style="font-family:'Cinzel',serif;font-size:clamp(1.8rem,4vw,3rem);color:var(--white);margin-top:10px">Partner With Our Mission</h1>
+      <p style="color:var(--muted2);font-size:.95rem;margin-top:10px;max-width:520px">Your generosity fuels life change. Every shilling given plants seeds of hope in our community and beyond.</p>
+    </div>
+  </div>
+  <div class="container">
+    <div class="give-grid">
+      <!-- Form -->
+      <div class="give-form-card">
+        <div class="give-form-title">Make a Donation</div>
+        <div class="amount-grid">
+          <button class="amount-btn" onclick="selAmount(this,500)">KES 500</button>
+          <button class="amount-btn sel" onclick="selAmount(this,1000)">KES 1,000</button>
+          <button class="amount-btn" onclick="selAmount(this,2500)">KES 2,500</button>
+          <button class="amount-btn" onclick="selAmount(this,5000)">KES 5,000</button>
+          <button class="amount-btn" onclick="selAmount(this,10000)">KES 10K</button>
+          <button class="amount-btn" onclick="selAmount(this,'custom')">Custom</button>
+        </div>
+        <div id="customAmtWrap" style="display:none" class="form-group">
+          <label class="form-label">Custom Amount (KES)</label>
+          <input type="number" class="input" placeholder="Enter amount" id="customAmtInput">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Giving Category</label>
+          <select class="input">
+            <option style="background:#0E1E30">General Tithe & Offering</option>
+            <option style="background:#0E1E30">Building Fund</option>
+            <option style="background:#0E1E30">Outreach & Missions</option>
+            <option style="background:#0E1E30">Youth Ministry</option>
+            <option style="background:#0E1E30">Pastor's Discretion Fund</option>
+          </select>
+        </div>
+        <div class="freq-tabs" style="margin-bottom:20px">
+          <div class="freq-tab active" onclick="selFreq(this)">One-time</div>
+          <div class="freq-tab" onclick="selFreq(this)">Weekly</div>
+          <div class="freq-tab" onclick="selFreq(this)">Monthly</div>
+          <div class="freq-tab" onclick="selFreq(this)">Annually</div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Full Name</label>
+          <input class="input" placeholder="John Mutua">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Phone / Email</label>
+          <input class="input" placeholder="+254 7XX XXX XXX or email@example.com">
+        </div>
+        <div class="form-label" style="margin-bottom:10px">Payment Method</div>
+        <div class="pay-methods">
+          <div class="pay-method sel" onclick="selPay(this)">📱 M-Pesa</div>
+          <div class="pay-method" onclick="selPay(this)">💳 Card</div>
+          <div class="pay-method" onclick="selPay(this)">🅿️ PayPal</div>
+        </div>
+        <button class="btn btn-gold w100 btn-lg" id="giveCTA" onclick="showToast('💛 Thank you! Processing your gift...','🙏')">
+          Give Now — KES 1,000
+        </button>
+        <p style="text-align:center;font-size:.73rem;color:rgba(255,255,255,.25);margin-top:12px">🔒 256-bit encrypted · Your data is always protected</p>
+      </div>
+
+      <!-- Impact -->
+      <div class="impact-col">
+        <div class="impact-title">Where Your Gift Goes</div>
+        <div class="impact-item">
+          <div class="impact-hdr"><span class="impact-name">🙏 Ministry & Programs</span><span class="impact-pct">40%</span></div>
+          <div class="progress-track"><div class="progress-fill" style="width:0" data-target="40"></div></div>
+          <div class="impact-goal">KES 2.4M raised · Goal KES 6M</div>
+        </div>
+        <div class="impact-item">
+          <div class="impact-hdr"><span class="impact-name">🏗️ Building Fund</span><span class="impact-pct">25%</span></div>
+          <div class="progress-track"><div class="progress-fill" style="width:0" data-target="25"></div></div>
+          <div class="impact-goal">KES 1.5M raised</div>
+        </div>
+        <div class="impact-item">
+          <div class="impact-hdr"><span class="impact-name">🌍 Outreach & Missions</span><span class="impact-pct">20%</span></div>
+          <div class="progress-track"><div class="progress-fill" style="width:0" data-target="20"></div></div>
+          <div class="impact-goal">KES 1.2M raised</div>
+        </div>
+        <div class="impact-item">
+          <div class="impact-hdr"><span class="impact-name">🎓 Youth & Education</span><span class="impact-pct">15%</span></div>
+          <div class="progress-track"><div class="progress-fill" style="width:0" data-target="15"></div></div>
+          <div class="impact-goal">KES 900K raised</div>
+        </div>
+        <div class="total-raised-box">
+          <span class="tr-num" id="trTotal">KES 0</span>
+          <div class="tr-label">Raised This Year · 1,248 generous donors</div>
+          <div class="flex ai-c jc-c gap8 mt12" style="gap:8px">
+            <div class="donor-strip flex" style="margin-left:0">
+              <div class="avatar avatar-sm" style="background:var(--navy3);color:var(--gold);border:2px solid var(--gold4);margin-left:0">A</div>
+              <div class="avatar avatar-sm" style="background:var(--navy3);color:var(--gold);border:2px solid var(--gold4);margin-left:-8px">B</div>
+              <div class="avatar avatar-sm" style="background:var(--navy3);color:var(--gold);border:2px solid var(--gold4);margin-left:-8px">C</div>
+              <div class="avatar avatar-sm" style="background:var(--navy3);color:var(--gold);border:2px solid var(--gold4);margin-left:-8px">+1K</div>
+            </div>
+            <span style="font-size:.75rem;color:var(--muted2)">joined this year</span>
+          </div>
+        </div>
+        <div style="margin-top:24px;padding:20px;background:rgba(56,161,105,.07);border:1px solid rgba(56,161,105,.2);border-radius:var(--r12)">
+          <div style="font-size:.82rem;font-weight:700;color:#68D391;margin-bottom:6px">🏅 Giving Milestone</div>
+          <div style="font-size:.8rem;color:rgba(255,255,255,.5);line-height:1.5">John, you've donated for 3 consecutive months! You're on your way to the <strong style="color:#68D391">Faithful Giver</strong> badge.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ======= COMMUNITY / PRAYER WALL ======= -->
+<div class="page" id="page-community">
+  <div class="community-hero">
+    <div class="container">
+      <div class="label">Community</div>
+      <h1 style="font-family:'Cinzel',serif;font-size:clamp(1.8rem,4vw,3rem);color:var(--white);margin-top:10px">Prayer Wall</h1>
+      <p style="color:var(--muted2);font-size:.95rem;margin-top:10px;max-width:500px">Share your prayer requests, stand in agreement with others, and build community through intercession.</p>
+    </div>
+  </div>
+  <div class="container">
+    <div class="community-grid">
+      <div class="prayer-wall">
+        <div class="new-prayer-box">
+          <div style="font-weight:700;font-size:.88rem;color:var(--white);margin-bottom:12px">🙏 Share a Prayer Request</div>
+          <div class="form-group">
+            <textarea class="input" style="min-height:90px;resize:vertical" placeholder="Share what's on your heart... (you can post anonymously)"></textarea>
+          </div>
+          <div class="flex jc-sb ai-c flex-wrap gap8" style="gap:8px">
+            <label style="display:flex;align-items:center;gap:8px;font-size:.8rem;color:var(--muted2);cursor:pointer">
+              <input type="checkbox" style="accent-color:var(--gold)"> Post anonymously
+            </label>
+            <button class="btn btn-gold btn-sm" onclick="addPrayer()">Post Request 🙏</button>
+          </div>
+        </div>
+        <div id="prayerWall"><!-- filled by JS --></div>
+      </div>
+      <div class="community-side">
+        <div style="margin-bottom:28px">
+          <div class="side-section-title">Small Groups</div>
+          <div id="smallGroupsList"><!-- filled by JS --></div>
+        </div>
+        <div>
+          <div class="side-section-title">Trending Discussions</div>
+          <div id="trendingList"><!-- filled by JS --></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== FOOTER ===================== -->
+<footer id="mainFooter">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:4px">
+          <svg viewBox="0 0 32 32" fill="none" style="width:28px;height:28px"><rect x="13" y="3" width="6" height="26" rx="2" fill="#C9A84C"/><rect x="5" y="10" width="22" height="6" rx="2" fill="#C9A84C"/></svg>
+          <span style="font-family:'Cinzel',serif;font-size:1.1rem;font-weight:600;color:var(--white)">Grace Covenant</span>
+        </div>
+        <div class="footer-brand-tagline">A vibrant community of faith in Mombasa. You belong here — come as you are.</div>
+        <div style="font-size:.78rem;color:rgba(255,255,255,.25);margin-top:12px">📍 Mama Ngina Drive, Mombasa, Kenya</div>
+        <div style="font-size:.78rem;color:rgba(255,255,255,.25);margin-top:4px">📞 +254 712 345 678</div>
+        <div class="footer-social">
+          <div class="footer-social-btn" onclick="showToast('📘 Opening Facebook...','🔗')">📘</div>
+          <div class="footer-social-btn" onclick="showToast('▶️ Opening YouTube...','🔗')">▶️</div>
+          <div class="footer-social-btn" onclick="showToast('📸 Opening Instagram...','🔗')">📸</div>
+          <div class="footer-social-btn" onclick="showToast('𝕏 Opening Twitter...','🔗')">𝕏</div>
+          <div class="footer-social-btn" onclick="showToast('💬 Opening WhatsApp...','🔗')">💬</div>
+        </div>
+        <div style="font-size:.72rem;color:rgba(255,255,255,.2);margin-top:12px;letter-spacing:.5px">SERVICE TIMES</div>
+        <div style="font-size:.78rem;color:rgba(255,255,255,.35);margin-top:4px;line-height:1.7">Sunday: 8:00 AM & 10:30 AM<br>Wednesday: 6:30 PM</div>
+        <div class="mini-map"><div class="mini-map-pin">📍</div></div>
+      </div>
+      <div>
+        <div class="footer-col-title">Quick Links</div>
+        <ul class="footer-links">
+          <li><a href="#" onclick="navigate('home');return false">Home</a></li>
+          <li><a href="#" onclick="navigate('sermons');return false">Sermons</a></li>
+          <li><a href="#" onclick="navigate('events');return false">Events</a></li>
+          <li><a href="#" onclick="navigate('ministries');return false">Ministries</a></li>
+          <li><a href="#" onclick="navigate('give');return false">Give Online</a></li>
+          <li><a href="#" onclick="navigate('community');return false">Prayer Wall</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Resources</div>
+        <ul class="footer-links">
+          <li><a href="#" onclick="showToast('📖 Opening Bible study portal...','📚');return false">Bible Study</a></li>
+          <li><a href="#" onclick="showToast('📻 Opening podcast...','🎧');return false">Podcast</a></li>
+          <li><a href="#" onclick="showToast('📖 Opening devotionals...','🙏');return false">Devotionals</a></li>
+          <li><a href="#" onclick="navigate('dashboard');return false">Member Portal</a></li>
+          <li><a href="#" onclick="showToast('📝 Loading membership form...','📋');return false">Membership</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Newsletter</div>
+        <p style="font-size:.8rem;color:rgba(255,255,255,.35);line-height:1.5;margin-bottom:4px">Get weekly sermons, devotionals & event updates.</p>
+        <div class="footer-newsletter-row">
+          <input class="footer-input" placeholder="Your email">
+          <button class="btn btn-gold btn-sm" onclick="showToast('🎉 Subscribed! Welcome to the family.','✅')">Join</button>
+        </div>
+        <div style="margin-top:16px">
+          <div class="footer-col-title">Get Involved</div>
+          <ul class="footer-links">
+            <li><a href="#" onclick="showToast('🤝 Loading volunteer page...','📋');return false">Volunteer</a></li>
+            <li><a href="#" onclick="showToast('👥 Loading small groups...','📋');return false">Small Groups</a></li>
+            <li><a href="#" onclick="navigate('ministries');return false">Join a Ministry</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Grace Covenant Church. All rights reserved.</span>
+      <span style="display:flex;gap:16px"><a href="#">Privacy Policy</a><a href="#">Terms of Use</a><a href="#">Accessibility</a></span>
+    </div>
+  </div>
+</footer>
+
+<!-- ===================== MODALS ===================== -->
+
+<!-- Login Modal -->
+<div class="modal-overlay" id="loginModal" onclick="closeModal('loginModal',event)">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal('loginModal')">✕</button>
+    <div class="modal-title">Welcome Back</div>
+    <div class="modal-sub">Sign in to access your member portal, saved sermons & more.</div>
+    <div class="form-group">
+      <label class="form-label">Email Address</label>
+      <input class="input" type="email" placeholder="john@example.com">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Password</label>
+      <input class="input" type="password" placeholder="••••••••">
+    </div>
+    <div class="flex jc-sb ai-c mt8 mb16" style="font-size:.8rem">
+      <label style="display:flex;align-items:center;gap:6px;color:var(--muted2);cursor:pointer">
+        <input type="checkbox" style="accent-color:var(--gold)"> Remember me
+      </label>
+      <a href="#" style="color:var(--gold);text-decoration:none">Forgot password?</a>
+    </div>
+    <button class="btn btn-gold w100 btn-lg" onclick="loginUser()">Sign In</button>
+    <div class="divider mt16 mb16"></div>
+    <button class="btn btn-dark w100" onclick="showToast('📱 Opening Google sign-in...','🔐')">🔍 Continue with Google</button>
+    <p style="text-align:center;font-size:.8rem;color:var(--muted2);margin-top:16px">Don't have an account? <a href="#" style="color:var(--gold)" onclick="closeModal('loginModal');openRegisterModal()">Create one free →</a></p>
+  </div>
+</div>
+
+<!-- Register Modal -->
+<div class="modal-overlay" id="registerModal" onclick="closeModal('registerModal',event)">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal('registerModal')">✕</button>
+    <div class="modal-title">Join Grace Covenant</div>
+    <div class="modal-sub">Create your free member account and unlock the full digital church experience.</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+      <div class="form-group"><label class="form-label">First Name</label><input class="input" placeholder="John"></div>
+      <div class="form-group"><label class="form-label">Last Name</label><input class="input" placeholder="Mutua"></div>
+    </div>
+    <div class="form-group"><label class="form-label">Email Address</label><input class="input" type="email" placeholder="john@example.com"></div>
+    <div class="form-group"><label class="form-label">Phone (WhatsApp)</label><input class="input" type="tel" placeholder="+254 7XX XXX XXX"></div>
+    <div class="form-group"><label class="form-label">Password</label><input class="input" type="password" placeholder="••••••••"></div>
+    <div class="form-group">
+      <label class="form-label">Campus</label>
+      <select class="input">
+        <option style="background:#0E1E30">Mombasa Main</option>
+        <option style="background:#0E1E30">Nyali Campus</option>
+        <option style="background:#0E1E30">Kilifi Campus</option>
+        <option style="background:#0E1E30">Online Campus</option>
+      </select>
+    </div>
+    <button class="btn btn-gold w100 btn-lg" style="margin-top:4px" onclick="registerUser()">Create My Account 🎉</button>
+    <p style="text-align:center;font-size:.75rem;color:rgba(255,255,255,.2);margin-top:12px">By signing up you agree to our <a href="#" style="color:var(--gold)">Terms</a> & <a href="#" style="color:var(--gold)">Privacy Policy</a></p>
+  </div>
+</div>
+
+<!-- Plan Visit Modal -->
+<div class="modal-overlay" id="planVisitModal" onclick="closeModal('planVisitModal',event)">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal('planVisitModal')">✕</button>
+    <div class="modal-title">Plan Your Visit</div>
+    <div class="modal-sub">We'd love to welcome you. Tell us a bit about yourself so we can prepare.</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+      <div class="form-group"><label class="form-label">First Name</label><input class="input" placeholder="Jane"></div>
+      <div class="form-group"><label class="form-label">Last Name</label><input class="input" placeholder="Wanjiku"></div>
+    </div>
+    <div class="form-group"><label class="form-label">Email / Phone</label><input class="input" placeholder="jane@example.com"></div>
+    <div class="form-group">
+      <label class="form-label">Preferred Service</label>
+      <select class="input">
+        <option style="background:#0E1E30">Sunday 8:00 AM</option>
+        <option style="background:#0E1E30">Sunday 10:30 AM</option>
+        <option style="background:#0E1E30">Wednesday 6:30 PM</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Date of Visit</label>
+      <input class="input" type="date">
+    </div>
+    <div class="form-group">
+      <label class="form-label">How did you hear about us?</label>
+      <select class="input">
+        <option style="background:#0E1E30">Social Media</option>
+        <option style="background:#0E1E30">Friend / Family</option>
+        <option style="background:#0E1E30">Google</option>
+        <option style="background:#0E1E30">YouTube</option>
+        <option style="background:#0E1E30">Other</option>
+      </select>
+    </div>
+    <button class="btn btn-gold w100 btn-lg mt8" onclick="showToast('🎉 We\'ll see you soon! Check your email for details.','✅');closeModal('planVisitModal')">Submit My Visit Plan ✓</button>
+  </div>
+</div>
+
+<!-- RSVP Modal -->
+<div class="modal-overlay" id="rsvpModal" onclick="closeModal('rsvpModal',event)">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal('rsvpModal')">✕</button>
+    <div class="modal-title" id="rsvpTitle">RSVP for Event</div>
+    <div class="modal-sub">Reserve your spot — we'd love to see you there!</div>
+    <div class="form-group"><label class="form-label">Full Name</label><input class="input" placeholder="Your name"></div>
+    <div class="form-group"><label class="form-label">Phone / WhatsApp</label><input class="input" placeholder="+254 7XX XXX XXX"></div>
+    <div class="form-group"><label class="form-label">Number of Attendees</label><input class="input" type="number" value="1" min="1"></div>
+    <div class="form-group">
+      <label class="form-label">Any special needs or notes?</label>
+      <textarea class="input" style="min-height:60px;resize:none" placeholder="Optional..."></textarea>
+    </div>
+    <button class="btn btn-gold w100 btn-lg mt8" onclick="showToast('🎉 RSVP confirmed! See you there!','✅');closeModal('rsvpModal')">Confirm RSVP ✓</button>
+  </div>
+</div>
+
+<!-- Notifications Modal -->
+<div class="modal-overlay" id="notifModal" onclick="closeModal('notifModal',event)">
+  <div class="modal-box" style="max-width:400px">
+    <button class="modal-close" onclick="closeModal('notifModal')">✕</button>
+    <div class="modal-title">Notifications</div>
+    <div style="margin-top:16px;display:flex;flex-direction:column;gap:0">
+      <div style="padding:14px 0;border-bottom:1px solid rgba(255,255,255,.06);display:flex;gap:12px;align-items:flex-start;cursor:pointer">
+        <span style="font-size:1.2rem">📅</span>
+        <div><div style="font-size:.85rem;font-weight:600;color:var(--white)">Youth Retreat reminder</div><div style="font-size:.75rem;color:var(--muted2);margin-top:3px">Tomorrow at 8:00 AM — Camp Omega</div><div style="font-size:.7rem;color:rgba(255,255,255,.2);margin-top:2px">2 hours ago</div></div>
+      </div>
+      <div style="padding:14px 0;border-bottom:1px solid rgba(255,255,255,.06);display:flex;gap:12px;align-items:flex-start;cursor:pointer">
+        <span style="font-size:1.2rem">💛</span>
+        <div><div style="font-size:.85rem;font-weight:600;color:var(--white)">Donation received — KES 1,000</div><div style="font-size:.75rem;color:var(--muted2);margin-top:3px">Thank you for your generous giving!</div><div style="font-size:.7rem;color:rgba(255,255,255,.2);margin-top:2px">Yesterday</div></div>
+      </div>
+      <div style="padding:14px 0;border-bottom:1px solid rgba(255,255,255,.06);display:flex;gap:12px;align-items:flex-start;cursor:pointer">
+        <span style="font-size:1.2rem">🎙️</span>
+        <div><div style="font-size:.85rem;font-weight:600;color:var(--white)">New sermon posted</div><div style="font-size:.75rem;color:var(--muted2);margin-top:3px">"When God Seems Silent" by Pastor David</div><div style="font-size:.7rem;color:rgba(255,255,255,.2);margin-top:2px">2 days ago</div></div>
+      </div>
+      <div style="padding:14px 0;display:flex;gap:12px;align-items:flex-start;cursor:pointer">
+        <span style="font-size:1.2rem">🙏</span>
+        <div><div style="font-size:.85rem;font-weight:600;color:var(--white)">5 people prayed for your request</div><div style="font-size:.75rem;color:var(--muted2);margin-top:3px">Your prayer for healing is being lifted up</div><div style="font-size:.7rem;color:rgba(255,255,255,.2);margin-top:2px">3 days ago</div></div>
+      </div>
+    </div>
+    <button class="btn btn-ghost w100 mt16" onclick="showToast('✅ All marked as read','🔔');closeModal('notifModal')">Mark All as Read</button>
+  </div>
+</div>
+
+<!-- Toast container -->
+<div id="toastContainer"></div>
+
+<script>
+/* ============================================================
+   ROUTER / NAVIGATION
+============================================================ */
+let currentPage = 'home';
+let isLoggedIn = false;
+
+function navigate(page) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  const target = document.getElementById('page-' + page);
+  if (!target) return;
+
+  // Auth guard for dashboard
+  if (page === 'dashboard' && !isLoggedIn) {
+    openLoginModal();
+    return;
+  }
+
+  target.classList.add('active');
+  currentPage = page;
+
+  // header nav
+  document.querySelectorAll('.nav-item').forEach(n => {
+    n.classList.toggle('active', n.dataset.page === page);
+  });
+
+  // footer visibility
+  const showFooter = ['home','sermons','events','ministries','give','community'].includes(page);
+  document.getElementById('mainFooter').style.display = showFooter ? 'block' : 'none';
+
+  // scroll top
+  window.scrollTo({top: 0, behavior: 'smooth'});
+
+  // lazy inits
+  if (page === 'give') initGive();
+  if (page === 'events') { initEvCalendar(); renderEventsSideList(); }
+  if (page === 'sermons') renderSermonsGrid();
+  if (page === 'ministries') renderMinistriesGrid();
+  if (page === 'community') renderCommunity();
+  if (page === 'dashboard') initDashboard();
+
+  // trigger progress fills
+  setTimeout(triggerProgressBars, 300);
+  setTimeout(triggerStats, 400);
+}
+
+/* ============================================================
+   HEADER SCROLL
+============================================================ */
+window.addEventListener('scroll', () => {
+  document.getElementById('mainHeader').classList.toggle('scrolled', window.scrollY > 40);
+});
+
+/* ============================================================
+   MOBILE NAV
+============================================================ */
+function toggleMobileNav() {
+  document.getElementById('mobileNav').classList.toggle('open');
+}
+function closeMobileNav() {
+  document.getElementById('mobileNav').classList.remove('open');
+}
+function setActiveBottomNav(el) {
+  document.querySelectorAll('.bottom-nav-item').forEach(b => b.classList.remove('active'));
+  el.classList.add('active');
+}
+
+/* ============================================================
+   SEARCH
+============================================================ */
+function toggleSearch() {
+  const w = document.getElementById('searchWrap');
+  w.classList.toggle('open');
+  if (w.classList.contains('open')) document.getElementById('headerSearchInput').focus();
+}
+
+/* ============================================================
+   RIPPLE EFFECT
+============================================================ */
+document.addEventListener('click', e => {
+  const btn = e.target.closest('.btn');
+  if (!btn) return;
+  const r = document.createElement('span');
+  r.classList.add('ripple');
+  const rect = btn.getBoundingClientRect();
+  const size = Math.max(rect.width, rect.height);
+  r.style.cssText = `width:${size}px;height:${size}px;left:${e.clientX-rect.left-size/2}px;top:${e.clientY-rect.top-size/2}px`;
+  btn.appendChild(r);
+  setTimeout(() => r.remove(), 700);
+});
+
+/* ============================================================
+   TOAST
+============================================================ */
+function showToast(msg, icon = '✨') {
+  const c = document.getElementById('toastContainer');
+  const t = document.createElement('div');
+  t.className = 'toast';
+  t.innerHTML = `<span class="toast-icon">${icon}</span><span>${msg}</span>`;
+  c.appendChild(t);
+  requestAnimationFrame(() => { requestAnimationFrame(() => t.classList.add('show')); });
+  setTimeout(() => {
+    t.classList.remove('show');
+    setTimeout(() => t.remove(), 400);
+  }, 3000);
+}
+
+/* ============================================================
+   MODALS
+============================================================ */
+function openModal(id) { document.getElementById(id).classList.add('open'); }
+function closeModal(id, e) {
+  if (e && e.target !== document.getElementById(id)) return;
+  document.getElementById(id).classList.remove('open');
+}
+function openLoginModal() { openModal('loginModal'); }
+function openRegisterModal() { openModal('registerModal'); }
+function openPlanVisitModal() { openModal('planVisitModal'); }
+function showNotifications() { openModal('notifModal'); }
+function openEventModal(name) {
+  document.getElementById('rsvpTitle').textContent = 'RSVP: ' + name;
+  openModal('rsvpModal');
+}
+
+function loginUser() {
+  isLoggedIn = true;
+  closeModal('loginModal');
+  document.getElementById('headerLoginBtn').innerHTML = '👤 John M.';
+  document.getElementById('headerLoginBtn').onclick = () => navigate('dashboard');
+  showToast('👋 Welcome back, John!', '✅');
+  setTimeout(() => navigate('dashboard'), 400);
+}
+function registerUser() {
+  isLoggedIn = true;
+  closeModal('registerModal');
+  document.getElementById('headerLoginBtn').innerHTML = '👤 New Member';
+  document.getElementById('headerLoginBtn').onclick = () => navigate('dashboard');
+  showToast('🎉 Welcome to Grace Covenant!', '✅');
+  setTimeout(() => navigate('dashboard'), 400);
+}
+
+/* ============================================================
+   HERO PARTICLES
+============================================================ */
+(function initParticles() {
+  const c = document.getElementById('heroParticles');
+  if (!c) return;
+  for (let i = 0; i < 30; i++) {
+    const p = document.createElement('div');
+    p.classList.add('pt');
+    p.style.left = Math.random() * 100 + '%';
+    p.style.width = p.style.height = (Math.random() * 2.5 + 0.8) + 'px';
+    const dur = Math.random() * 14 + 8;
+    p.style.animationDuration = dur + 's';
+    p.style.animationDelay = (Math.random() * -25) + 's';
+    c.appendChild(p);
+  }
+})();
+
+/* ============================================================
+   COUNTDOWN
+============================================================ */
+function updateCountdown() {
+  const target = new Date(); target.setDate(target.getDate() + 4); target.setHours(14, 38, 0, 0);
+  const diff = target - new Date(); if (diff < 0) return;
+  const pad = n => String(Math.floor(n)).padStart(2,'0');
+  const set = (id, v) => { const el = document.getElementById(id); if(el) el.textContent = pad(v); };
+  set('hcd', diff/86400000);
+  set('hch', (diff%86400000)/3600000);
+  set('hcm', (diff%3600000)/60000);
+  set('hcs', (diff%60000)/1000);
+}
+setInterval(updateCountdown, 1000);
+updateCountdown();
+
+/* ============================================================
+   TESTIMONIALS
+============================================================ */
+const TESTIS = [
+  { initials:'AN', name:'Aisha Njoroge', role:'Member since 2019', quote:'Grace Covenant is where I found my faith again after years of drifting. The community here loved me back to life.' },
+  { initials:'PO', name:'Peter Otieno', role:'Member since 2016', quote:'The youth ministry completely transformed my son. He came in lost and now he\'s leading a small group. God is faithful!' },
+  { initials:'SM', name:'Sophia Mwenda', role:'Online Member', quote:'I attended online during lockdown. The sermons spoke to my marriage crisis and we\'re still together — stronger than ever.' },
+  { initials:'BK', name:'Brian Kipkoech', role:'Outreach Volunteer', quote:'Being part of the outreach team gave me purpose beyond a salary. I\'ve never felt so alive.' },
+  { initials:'LW', name:'Lucy Wambui', role:'Member since 2021', quote:'Pastor David\'s teaching is rich, practical, and deeply rooted in scripture. Every Sunday I leave transformed.' },
+  { initials:'MN', name:'Moses Ndirangu', role:'Youth Leader', quote:'The leadership development program shaped me into the man I am today. Eternally grateful.' },
+];
+
+function buildTestimonials() {
+  const t = document.getElementById('testiTrack');
+  if (!t) return;
+  const all = [...TESTIS, ...TESTIS];
+  t.innerHTML = all.map(t => `
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <div class="testi-quote">${t.quote}</div>
+      <div class="testi-author">
+        <div class="avatar avatar-sm" style="background:var(--navy3);color:var(--gold);border:1.5px solid rgba(201,168,76,.3)">${t.initials}</div>
+        <div><div class="testi-author-name">${t.name}</div><div class="testi-author-role">${t.role}</div></div>
+      </div>
+    </div>`).join('');
+}
+buildTestimonials();
+
+/* ============================================================
+   STATS COUNTER
+============================================================ */
+function animateCounter(el) {
+  const target = parseInt(el.dataset.target);
+  const plus = el.querySelector('.stat-plus');
+  let start = 0; const dur = 1800;
+  const s = performance.now();
+  function step(now) {
+    const p = Math.min((now - s) / dur, 1);
+    const ease = 1 - Math.pow(1 - p, 3);
+    start = Math.round(ease * target);
+    const plusHTML = plus ? '<span class="stat-plus">+</span>' : '';
+    el.innerHTML = (start >= 1000 ? (start/1000).toFixed(1)+'K' : start) + plusHTML;
+    if (p < 1) requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+}
+function triggerStats() {
+  document.querySelectorAll('.stat-num[data-target]').forEach(el => {
+    if (!el.dataset.animated) { el.dataset.animated = '1'; animateCounter(el); }
+  });
+}
+const statsObs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) triggerStats(); });
+}, { threshold: 0.3 });
+document.querySelectorAll('.stats-grid').forEach(g => statsObs.observe(g));
+
+/* ============================================================
+   PROGRESS BARS
+============================================================ */
+function triggerProgressBars() {
+  document.querySelectorAll('.progress-fill[data-target]').forEach(bar => {
+    setTimeout(() => { bar.style.width = bar.dataset.target + '%'; }, 100);
+  });
+}
+// also animate total raised
+function animateTotalRaised() {
+  const el = document.getElementById('trTotal');
+  if (!el || el.dataset.animated) return;
+  el.dataset.animated = '1';
+  let start = 0; const target = 6840000; const dur = 2000;
+  const s = performance.now();
+  function step(now) {
+    const p = Math.min((now - s) / dur, 1);
+    const ease = 1 - Math.pow(1 - p, 3);
+    el.textContent = 'KES ' + Math.round(ease * target).toLocaleString();
+    if (p < 1) requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+}
+const giveObs = new IntersectionObserver(e => {
+  e.forEach(entry => { if (entry.isIntersecting) { triggerProgressBars(); animateTotalRaised(); } });
+}, { threshold: 0.2 });
+
+/* ============================================================
+   SERMONS
+============================================================ */
+const SERMONS_DATA = [
+  { title:'When God Seems Silent', topic:'Faith', speaker:'Pastor David', initials:'DM', dur:'48:22', color:'#1a3040', icon:'🕊️', date:'Mar 24, 2025', views:'12.4K' },
+  { title:'Your Life Has a Blueprint', topic:'Purpose', speaker:'Rev. Ruth Kamau', initials:'RK', dur:'52:14', color:'#1a3a2a', icon:'🌱', date:'Mar 17, 2025', views:'8.9K' },
+  { title:'Building a House of Prayer', topic:'Family', speaker:'Deacon James', initials:'JO', dur:'39:55', color:'#3a1b2a', icon:'❤️', date:'Mar 10, 2025', views:'6.2K' },
+  { title:'The God Who Provides', topic:'Faith', speaker:'Pastor David', initials:'DM', dur:'44:10', color:'#1a2a40', icon:'✨', date:'Mar 3, 2025', views:'9.1K' },
+  { title:'Running Your Race Well', topic:'Purpose', speaker:'Rev. Ruth Kamau', initials:'RK', dur:'37:30', color:'#2a1a3a', icon:'🏃', date:'Feb 24, 2025', views:'5.8K' },
+  { title:'The Power of Forgiveness', topic:'Healing', speaker:'Deacon James', initials:'JO', dur:'45:50', color:'#0d2a1a', icon:'🤍', date:'Feb 17, 2025', views:'11.2K' },
+];
+
+function renderSermonsGrid() {
+  const g = document.getElementById('sermonsGrid');
+  if (!g || g.dataset.rendered) return;
+  g.dataset.rendered = '1';
+  g.innerHTML = SERMONS_DATA.map(s => `
+    <div class="sermon-card" onclick="showToast('▶ Playing: ${s.title}','🎥')">
+      <div class="sc-thumb" style="background:linear-gradient(135deg,${s.color},var(--midnight))">
+        <div class="sc-thumb-icon">${s.icon}</div>
+        <div class="sc-play-over"><div class="sc-play-btn">▶</div></div>
+        <div class="sc-dur">${s.dur}</div>
+      </div>
+      <div class="sc-body">
+        <div class="sc-topic">${s.topic}</div>
+        <div class="sc-title">${s.title}</div>
+        <div class="sc-meta">
+          <div class="sc-speaker">
+            <div class="avatar avatar-sm" style="background:var(--navy3);color:var(--gold);font-size:.6rem">${s.initials}</div>
+            <span>${s.speaker}</span>
+          </div>
+          <span>${s.date}</span>
+        </div>
+      </div>
+      <div class="sc-actions">
+        <button class="btn btn-ghost btn-sm" style="flex:1" onclick="event.stopPropagation();showToast('💾 Saved!','📚')">💾 Save</button>
+        <button class="btn btn-ghost btn-sm" style="flex:1" onclick="event.stopPropagation();showToast('🔗 Link copied!','✅')">🔗 Share</button>
+        <span style="margin-left:auto;font-size:.73rem;color:var(--muted2);align-self:center">👁 ${s.views}</span>
+      </div>
+    </div>`).join('');
+}
+
+function filterActive(btn) {
+  const parent = btn.closest('.sermon-filters-row, div');
+  parent.querySelectorAll('.filter-chip, .event-filter-btn, .filter-chip').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+/* ============================================================
+   EVENTS CALENDAR
+============================================================ */
+let evCalDate = new Date(2025, 2, 1);
+const EV_DAYS = [5,12,19,24,26,28];
+const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+
+function initEvCalendar() {
+  const g = document.getElementById('evCalCells');
+  if (!g) return;
+  renderEvCalendar();
+}
+
+function renderEvCalendar() {
+  const g = document.getElementById('evCalCells');
+  const title = document.getElementById('evCalTitle');
+  if (!g) return;
+  g.innerHTML = '';
+  title.textContent = MONTHS[evCalDate.getMonth()] + ' ' + evCalDate.getFullYear();
+  const firstDay = new Date(evCalDate.getFullYear(), evCalDate.getMonth(), 1).getDay();
+  const daysInMonth = new Date(evCalDate.getFullYear(), evCalDate.getMonth() + 1, 0).getDate();
+  const prevDays = new Date(evCalDate.getFullYear(), evCalDate.getMonth(), 0).getDate();
+  const today = new Date();
+
+  for (let i = firstDay - 1; i >= 0; i--) {
+    const c = document.createElement('div');
+    c.className = 'cal-cell dim'; c.textContent = prevDays - i;
+    g.appendChild(c);
+  }
+  for (let d = 1; d <= daysInMonth; d++) {
+    const c = document.createElement('div');
+    c.className = 'cal-cell';
+    const isToday = d === today.getDate() && evCalDate.getMonth() === today.getMonth() && evCalDate.getFullYear() === today.getFullYear();
+    if (isToday) c.classList.add('today');
+    if (EV_DAYS.includes(d)) c.classList.add('has-event');
+    c.textContent = d;
+    if (EV_DAYS.includes(d)) c.onclick = () => showToast('📅 Events on ' + MONTHS[evCalDate.getMonth()] + ' ' + d + ' — click to RSVP!', '📅');
+    g.appendChild(c);
+  }
+}
+
+function evChangeMonth(dir) {
+  evCalDate.setMonth(evCalDate.getMonth() + dir);
+  renderEvCalendar();
+}
+
+function toggleCalView(btn, view) {
+  btn.parentElement.querySelectorAll('.cal-toggle-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  showToast(`📅 Switched to ${view} view`, '📅');
+}
+
+const EVENTS_LIST = [
+  { day:'04', mo:'Apr', title:'Youth Retreat 2025', sub:'Camp Omega · 2 days', tag:'youth', tagLabel:'Youth' },
+  { day:'12', mo:'Apr', title:'Easter Sunrise Service', sub:'Main Sanctuary · 6:00 AM', tag:'worship', tagLabel:'Worship' },
+  { day:'19', mo:'Apr', title:'Community Outreach Day', sub:'Likoni · Volunteers needed', tag:'outreach', tagLabel:'Outreach' },
+  { day:'26', mo:'Apr', title:'Men\'s Bible Study Kickoff', sub:'Conference Room B', tag:'study', tagLabel:'Study' },
+  { day:'10', mo:'May', title:'Women\'s Conference 2025', sub:'Mombasa Serena Hotel', tag:'special', tagLabel:'Special' },
+];
+
+function renderEventsSideList() {
+  const c = document.getElementById('eventsSideList');
+  if (!c || c.dataset.rendered) return;
+  c.dataset.rendered = '1';
+  c.innerHTML = EVENTS_LIST.map(ev => `
+    <div class="event-card-list" onclick="openEventModal('${ev.title}')">
+      <div class="ecl-date">
+        <span class="ecl-day">${ev.day}</span>
+        <span class="ecl-mo">${ev.mo}</span>
+      </div>
+      <div style="flex:1">
+        <div class="ecl-info-title">${ev.title}</div>
+        <div class="ecl-info-sub">${ev.sub}</div>
+        <span class="tag tag-${ev.tag}" style="margin-top:6px;display:inline-flex">${ev.tagLabel}</span>
+      </div>
+    </div>`).join('');
+}
+
+/* ============================================================
+   MINISTRIES
+============================================================ */
+const MINISTRIES = [
+  { emoji:'👶', name:'Children\'s Ministry', desc:'Nurturing the next generation with biblical foundations and age-appropriate fun.', members:'120 children · 24 volunteers', color:'#1a2a1a' },
+  { emoji:'🔥', name:'Youth Ministry', desc:'A dynamic space for teens to encounter God, build identity, and find community.', members:'380 youth · 40 leaders', color:'#1a2a3a' },
+  { emoji:'🎵', name:'Worship & Music', desc:'Leading the congregation into authentic, spirit-filled worship through music and arts.', members:'80 members · 3 bands', color:'#2a1a1a' },
+  { emoji:'🌍', name:'Outreach & Missions', desc:'Serving the least, the lost, and the lonely locally and globally.', members:'200+ volunteers · 8 countries', color:'#1a2a1a' },
+  { emoji:'💑', name:'Marriage & Family', desc:'Strengthening marriages and building healthy, God-centered homes.', members:'160 couples enrolled', color:'#2a1a2a' },
+  { emoji:'📖', name:'Bible Study', desc:'Deep, transformative study of God\'s Word in small groups and online.', members:'340 students · 22 groups', color:'#1a1a2a' },
+];
+
+function renderMinistriesGrid() {
+  const g = document.getElementById('ministriesGrid');
+  if (!g || g.dataset.rendered) return;
+  g.dataset.rendered = '1';
+  g.innerHTML = MINISTRIES.map(m => `
+    <div class="min-card">
+      <div class="min-card-img" style="background:linear-gradient(135deg,${m.color},var(--midnight))">
+        <div class="min-card-emoji">${m.emoji}</div>
+        <button class="btn btn-ghost btn-sm min-card-join" onclick="event.stopPropagation();showToast('📝 Opening volunteer sign-up...','🤝')">Join →</button>
+      </div>
+      <div class="min-card-body">
+        <div class="min-card-name">${m.name}</div>
+        <div class="min-card-desc">${m.desc}</div>
+      </div>
+      <div class="min-card-foot">
+        <span>👥 ${m.members}</span>
+        <button class="btn btn-ghost btn-sm" onclick="showToast('📝 Opening join form...','🤝')">Learn More →</button>
+      </div>
+    </div>`).join('');
+}
+
+/* ============================================================
+   GIVE PAGE
+============================================================ */
+function initGive() {
+  const t = document.getElementById('trTotal');
+  if (t && !t.dataset.animated) {
+    t.dataset.animated = '1';
+    animateTotalRaisedGive();
+  }
+  triggerProgressBars();
+}
+function animateTotalRaisedGive() {
+  const el = document.getElementById('trTotal');
+  if (!el) return;
+  let start = 0; const target = 6840000; const dur = 2000;
+  const s = performance.now();
+  function step(now) {
+    const p = Math.min((now - s) / dur, 1);
+    const ease = 1 - Math.pow(1 - p, 3);
+    el.textContent = 'KES ' + Math.round(ease * target).toLocaleString();
+    if (p < 1) requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+}
+function selAmount(btn, val) {
+  document.querySelectorAll('.amount-btn').forEach(b => b.classList.remove('sel'));
+  btn.classList.add('sel');
+  const wrap = document.getElementById('customAmtWrap');
+  const cta = document.getElementById('giveCTA');
+  if (val === 'custom') {
+    wrap.style.display = 'block';
+    cta.textContent = 'Give Now — Custom Amount';
+  } else {
+    wrap.style.display = 'none';
+    cta.textContent = 'Give Now — KES ' + (val >= 1000 ? (val/1000) + ',000' : val);
+  }
+}
+function selFreq(tab) {
+  document.querySelectorAll('.freq-tab').forEach(t => t.classList.remove('active'));
+  tab.classList.add('active');
+}
+function selPay(el) {
+  document.querySelectorAll('.pay-method').forEach(m => m.classList.remove('sel'));
+  el.classList.add('sel');
+}
+
+/* ============================================================
+   COMMUNITY / PRAYER WALL
+============================================================ */
+let prayers = [
+  { id:1, name:'Mary W.', initials:'MW', anon:false, time:'2 hours ago', text:'Please pray for my father who is in hospital with a serious illness. Believe God for complete healing.', prays:14, comments:3, prayed:false },
+  { id:2, name:'Anonymous', initials:'?', anon:true, time:'5 hours ago', text:'I\'m going through a very difficult season in my marriage. Please intercede for restoration and peace.', prays:32, comments:7, prayed:false },
+  { id:3, name:'James K.', initials:'JK', anon:false, time:'Yesterday', text:'Grateful for an amazing job opportunity! Asking for wisdom and grace as I step into this new role next week.', prays:28, comments:5, prayed:true },
+  { id:4, name:'Sarah M.', initials:'SM', anon:false, time:'2 days ago', text:'Praying for my son\'s final exams next week. May God grant him clarity, peace, and sharp memory.', prays:41, comments:9, prayed:false },
+];
+let nextPrayerId = 5;
+
+function renderCommunity() {
+  renderPrayerWall();
+  renderSmallGroups();
+  renderTrending();
+}
+
+function renderPrayerWall() {
+  const w = document.getElementById('prayerWall');
+  if (!w) return;
+  w.innerHTML = prayers.map(p => `
+    <div class="prayer-card" id="prayer-${p.id}">
+      <div class="prayer-card-header">
+        <div class="flex ai-c gap12">
+          <div class="avatar avatar-sm" style="background:${p.anon?'var(--navy3)':'var(--gold4)'};color:${p.anon?'rgba(255,255,255,.4)':'var(--gold)'};border:1.5px solid ${p.anon?'rgba(255,255,255,.08)':'rgba(201,168,76,.25)'}">
+            ${p.anon ? '🙏' : p.initials}
+          </div>
+          <div>
+            <div style="font-size:.85rem;font-weight:700;color:var(--white)">${p.anon ? 'Anonymous' : p.name}</div>
+            <div style="font-size:.72rem;color:var(--muted2)">${p.time}</div>
+          </div>
+        </div>
+        <button onclick="showToast('🔗 Link copied!','✅')" style="color:var(--muted2);font-size:.8rem;background:none;border:none;cursor:pointer">🔗</button>
+      </div>
+      <div class="prayer-text">${p.text}</div>
+      <div class="prayer-actions">
+        <button class="prayer-action-btn ${p.prayed?'prayed':''}" onclick="prayForRequest(${p.id}, this)">
+          🙏 Pray (${p.prays})
+        </button>
+        <button class="prayer-action-btn" onclick="showToast('💬 Opening comments...','💬')">
+          💬 Comment (${p.comments})
+        </button>
+        <button class="prayer-action-btn" onclick="showToast('🔗 Request shared!','✅')">
+          📤 Share
+        </button>
+      </div>
+    </div>`).join('');
+}
+
+function prayForRequest(id, btn) {
+  const p = prayers.find(x => x.id === id);
+  if (!p) return;
+  if (!p.prayed) {
+    p.prays++;
+    p.prayed = true;
+    btn.classList.add('prayed');
+    btn.textContent = `🙏 Praying (${p.prays})`;
+    showToast('🙏 You\'re standing in prayer with them', '✝️');
+  }
+}
+
+function addPrayer() {
+  const textarea = document.querySelector('.new-prayer-box textarea');
+  const text = textarea.value.trim();
+  if (!text) { showToast('Please write your prayer request first', '⚠️'); return; }
+  prayers.unshift({ id: nextPrayerId++, name:'You', initials:'Y', anon:false, time:'Just now', text, prays:0, comments:0, prayed:false });
+  textarea.value = '';
+  renderPrayerWall();
+  showToast('🙏 Prayer request posted! The community is with you.', '✝️');
+}
+
+function renderSmallGroups() {
+  const c = document.getElementById('smallGroupsList');
+  if (!c) return;
+  const groups = [
+    { emoji:'👨‍👩‍👧', name:'Young Families', members:24 },
+    { emoji:'🔥', name:'Young Adults (18–30)', members:38 },
+    { emoji:'📖', name:'Tuesday Bible Study', members:16 },
+    { emoji:'🌍', name:'Missions Team', members:12 },
+  ];
+  c.innerHTML = groups.map(g => `
+    <div class="small-group-item" onclick="showToast('👥 Opening ${g.name} group...','👥')">
+      <span style="font-size:1.1rem">${g.emoji}</span>
+      <div style="flex:1">
+        <div style="font-size:.83rem;font-weight:600;color:var(--white)">${g.name}</div>
+        <div style="font-size:.72rem;color:var(--muted2)">${g.members} members</div>
+      </div>
+      <span style="font-size:.75rem;color:var(--gold)">Join →</span>
+    </div>`).join('');
+}
+
+function renderTrending() {
+  const c = document.getElementById('trendingList');
+  if (!c) return;
+  const items = ['Does God still perform miracles today?', 'How do I forgive someone who hurt me deeply?', 'Preparing your heart for Easter', 'Baptism — what does it really mean?', 'How to start a daily devotional habit'];
+  c.innerHTML = items.map((t, i) => `
+    <div class="trending-item" onclick="showToast('💬 Opening discussion...','💬')">
+      <div class="trending-num">${String(i+1).padStart(2,'0')}</div>
+      <div class="trending-text">${t}</div>
+    </div>`).join('');
+}
+
+/* ============================================================
+   DASHBOARD
+============================================================ */
+function initDashboard() {
+  // Giving chart bars
+  const chart = document.getElementById('givingChart');
+  if (chart && !chart.dataset.rendered) {
+    chart.dataset.rendered = '1';
+    const vals = [65, 45, 80, 55];
+    chart.innerHTML = vals.map((v, i) => `
+      <div class="giving-bar ${i===vals.length-1?'giving-bar-active':''}" 
+           style="height:${v}%" 
+           title="KES ${(v*80).toLocaleString()}"
+           onclick="showToast('📊 ${['Jan','Feb','Mar','Apr'][i]}: KES ${(v*80).toLocaleString()}','💛')">
+      </div>`).join('');
+  }
+
+  // Streak row
+  const sr = document.getElementById('streakRow');
+  if (sr && !sr.dataset.rendered) {
+    sr.dataset.rendered = '1';
+    const days = ['M','T','W','T','F','S','S','M','T','W','T','F','S','S'];
+    sr.innerHTML = days.map((d, i) => `
+      <div class="streak-day ${i<12?'done':''} ${i===12?'today':''}" title="${d}">${d}</div>`).join('');
+  }
+
+  // Progress bars
+  setTimeout(() => {
+    document.querySelectorAll('.dash-main .progress-fill[data-target]').forEach(bar => {
+      bar.style.width = bar.dataset.target + '%';
+    });
+  }, 400);
+}
+
+function highlightSidebar(el) {
+  el.closest('aside').querySelectorAll('.sidebar-item').forEach(i => i.classList.remove('active'));
+  el.classList.add('active');
+}
+
+/* ============================================================
+   SCROLL REVEAL
+============================================================ */
+const revealObs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.style.opacity = '1'; e.target.style.transform = 'translateY(0)'; } });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.qa-card, .stat-card, .testi-card, .sermon-card, .min-card').forEach(el => {
+  el.style.opacity = '0';
+  el.style.transform = 'translateY(20px)';
+  el.style.transition = 'opacity .5s ease, transform .5s ease';
+  revealObs.observe(el);
+});
+
+/* ============================================================
+   INIT ON LOAD
+============================================================ */
+window.addEventListener('DOMContentLoaded', () => {
+  // Show footer for home
+  document.getElementById('mainFooter').style.display = 'block';
+  // Trigger stats & progress for initial visible page
+  setTimeout(() => { triggerStats(); triggerProgressBars(); }, 500);
+});
+
+// Sidebar toggle for highlight function access
+function highlightSidebar(el) {
+  el.closest('aside').querySelectorAll('.sidebar-item').forEach(i => i.classList.remove('active'));
+  el.classList.add('active');
+}
+</script>
+</body>
+</html>
